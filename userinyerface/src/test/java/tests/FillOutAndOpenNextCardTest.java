@@ -10,6 +10,7 @@ import org.testng.annotations.Test;
 import pages.AvatarAndInterestsForm;
 import pages.HomePage;
 import pages.MainForm;
+import pages.PersonalDetailsForm;
 
 import java.util.List;
 
@@ -53,5 +54,8 @@ public class FillOutAndOpenNextCardTest extends TestBase {
         Assert.assertTrue(avatarAndInterestsForm.isAvatarUploaded(), "Изображение не загрузилось");
         log.info(" 6. нажимаю кнопку 'Next'");
         avatarAndInterestsForm.clickNext();
+        AqualityServices.getBrowser().waitForPageToLoad();
+        PersonalDetailsForm personalDetailsForm = new PersonalDetailsForm();
+        Assert.assertTrue(personalDetailsForm.isPageLoaded(), personalDetailsForm.getPageName() + " не открылась");
     }
 }
