@@ -4,7 +4,7 @@ import aquality.selenium.browser.AqualityServices;
 import org.apache.logging.log4j.ThreadContext;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
-import utils.ConfigReader;
+import utils.readers.ConfigReader;
 
 import java.lang.reflect.Method;
 

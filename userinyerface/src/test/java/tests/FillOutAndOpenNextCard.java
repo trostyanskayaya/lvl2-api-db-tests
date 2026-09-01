@@ -1,11 +1,13 @@
 package tests;
 
+import aquality.selenium.browser.AqualityServices;
 import base.TestBase;
 import models.UserData;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import pages.AvatarAndInterestsForm;
 import pages.HomePage;
 import pages.MainForm;
 
@@ -32,5 +34,14 @@ public class FillOutAndOpenNextCard extends TestBase {
         mainForm.selectDomain(UserData.randomDomain());
         mainForm.acceptTerms();
         mainForm.clickNext();
+        AqualityServices.getBrowser().waitForPageToLoad();
+        AvatarAndInterestsForm avatarAndInterestsForm = new AvatarAndInterestsForm();
+        Assert.assertTrue(avatarAndInterestsForm.isPageLoaded(), avatarAndInterestsForm.getPageName() + " не открылась");
+
+        log.info(" 4. Выбираю 2 случайных интереса");
+        avatarAndInterestsForm.selectInterestsRandom();
+        log.info(" 5. загружаю изображение");
+        log.info(" 6. нажимаю кнопку 'Next'");
+        avatarAndInterestsForm.clickNext();
     }
 }

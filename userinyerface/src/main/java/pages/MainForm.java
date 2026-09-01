@@ -58,7 +58,7 @@ public class MainForm extends BaseForm {
     }
 
     public void acceptTerms() {
-        if (checkBox.isChecked()) {
+        if (!checkBox.isChecked()) {
             checkBox.click();
         }
     }

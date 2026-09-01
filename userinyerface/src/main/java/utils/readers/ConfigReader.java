@@ -1,4 +1,4 @@
-package utils;
+package utils.readers;
 
 import aquality.selenium.core.utilities.JsonSettingsFile;
 
