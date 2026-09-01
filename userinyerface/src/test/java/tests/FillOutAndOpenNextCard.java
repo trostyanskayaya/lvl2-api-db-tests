@@ -11,6 +11,8 @@ import pages.AvatarAndInterestsForm;
 import pages.HomePage;
 import pages.MainForm;
 
+import java.util.List;
+
 public class FillOutAndOpenNextCard extends TestBase {
     private static final Logger log = LoggerFactory.getLogger(FillOutAndOpenNextCard.class);
 
@@ -31,16 +33,24 @@ public class FillOutAndOpenNextCard extends TestBase {
         mainForm.enterEmail(userData.getEmail());
         mainForm.enterDomain(userData.getDomain());
         mainForm.clickDropdownDomain();
-        mainForm.selectDomain(UserData.randomDomain());
+        String selectedDomain = mainForm.selectRandomDomain();
+        Assert.assertEquals(mainForm.getSelectedDomain(), selectedDomain, "Выбран неверный домен");
         mainForm.acceptTerms();
+        Assert.assertTrue(mainForm.isTermsAccepted(), "Условия не приняты");
         mainForm.clickNext();
         AqualityServices.getBrowser().waitForPageToLoad();
         AvatarAndInterestsForm avatarAndInterestsForm = new AvatarAndInterestsForm();
         Assert.assertTrue(avatarAndInterestsForm.isPageLoaded(), avatarAndInterestsForm.getPageName() + " не открылась");
 
         log.info(" 4. Выбираю 2 случайных интереса");
-        avatarAndInterestsForm.selectInterestsRandom();
+        avatarAndInterestsForm.unselectAllInterests();
+        List<String> selected = avatarAndInterestsForm.selectInterestsRandom();
+        for (String interest : selected) {
+            Assert.assertTrue(avatarAndInterestsForm.isInterestsCorrect(interest), interest + " не отмечен");
+        }
         log.info(" 5. загружаю изображение");
+        avatarAndInterestsForm.uploadAvatar();
+        Assert.assertTrue(avatarAndInterestsForm.isAvatarUploaded(), "Изображение не загрузилось");
         log.info(" 6. нажимаю кнопку 'Next'");
         avatarAndInterestsForm.clickNext();
     }
