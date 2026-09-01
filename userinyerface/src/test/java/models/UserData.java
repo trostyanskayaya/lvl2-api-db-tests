@@ -6,7 +6,6 @@ import utils.readers.TestDataReader;
 public class UserData {
     private final String email;
     private final String password;
-    private static final String[] DOMAINS = {".org", ".co.uk", ".net", ".gov", ".de", ".fr", ".nl", ".com", ".be"};
     private final String domain;
 
     private UserData(String email, String password, String domain) {
@@ -42,9 +41,4 @@ public class UserData {
         String others = RandomUtil.randomMixed(TestDataReader.getPasswordMinLength() - required.length());
         return RandomUtil.mixedStr(required + others);
     }
-
-    public static String randomDomain() {
-        return DOMAINS[RandomUtil.randomIndex(DOMAINS.length)];
-    }
-
 }

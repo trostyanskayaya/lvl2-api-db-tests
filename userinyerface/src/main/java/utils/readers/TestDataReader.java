@@ -23,4 +23,12 @@ public class TestDataReader {
     public static List<String> getTrapsInterests() {
         return Arrays.asList(testData.getValue("/trapsInterests").toString().split(","));
     }
+
+    public static List<String> getTrapsDomains() {
+        return Arrays.asList(testData.getValue("/trapsDomains").toString().split(","));
+    }
+
+    public static String getAvatarPath() {
+        return testData.getValue("/avatarPath").toString();
+    }
 }
