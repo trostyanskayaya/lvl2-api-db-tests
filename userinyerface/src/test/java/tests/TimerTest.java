@@ -7,8 +7,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.HomePage;
 import pages.MainForm;
-
-import java.time.LocalTime;
+import utils.readers.TestDataReader;
 
 public class TimerTest extends TestBase {
     private static final Logger log = LoggerFactory.getLogger(TimerTest.class);
@@ -25,6 +24,6 @@ public class TimerTest extends TestBase {
         Assert.assertTrue(mainForm.isPageLoaded(), mainForm.getPageName() + " не открылась");
 
         log.info("3. Проверяю корректность запуска таймера");
-        Assert.assertEquals(mainForm.getTimerForm().getTimerValue(), LocalTime.of(0, 0), "Таймер не начинается с 00:00");
+        Assert.assertEquals(mainForm.getTimerForm().getTimerValue(), TestDataReader.getTimerValue(), "Таймер не начинается с " + TestDataReader.getTimerValue());
     }
 }
