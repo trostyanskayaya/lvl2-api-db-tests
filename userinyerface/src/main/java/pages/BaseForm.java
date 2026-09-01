@@ -14,7 +14,7 @@ public abstract class BaseForm {
     }
 
     public boolean isPageLoaded() {
-        return pageLocator.state().isDisplayed();
+        return pageLocator.state().waitForDisplayed();
     }
 
     public String getPageName() {

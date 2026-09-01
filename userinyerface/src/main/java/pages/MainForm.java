@@ -37,10 +37,26 @@ public class MainForm extends BaseForm {
     private final ICheckBox checkBox = AqualityServices.getElementFactory().getCheckBox(CHECKBOX, "Checkbox accept-terms-conditions");
     private final ILabel dropdownField = AqualityServices.getElementFactory().getLabel(DROPDOWN_FIELD, "Dropdown field");
 
+    private final HelpForm helpForm = new HelpForm();
+    private final CookiesForm cookiesForm = new CookiesForm();
+    private final TimerForm timerForm = new TimerForm();
+
 
 
     public MainForm() {
         super(PAGE_LOCATOR, "Главная страница - форма регистрации");
+    }
+
+    public HelpForm getHelpForm() {
+        return helpForm;
+    }
+
+    public CookiesForm getCookiesForm() {
+        return cookiesForm;
+    }
+
+    public TimerForm getTimerForm() {
+        return timerForm;
     }
 
     public void enterEmail(String email) {

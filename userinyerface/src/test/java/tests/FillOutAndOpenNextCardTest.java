@@ -13,11 +13,11 @@ import pages.MainForm;
 
 import java.util.List;
 
-public class FillOutAndOpenNextCard extends TestBase {
-    private static final Logger log = LoggerFactory.getLogger(FillOutAndOpenNextCard.class);
+public class FillOutAndOpenNextCardTest extends TestBase {
+    private static final Logger log = LoggerFactory.getLogger(FillOutAndOpenNextCardTest.class);
 
     @Test
-    public void testForm() {
+    public void transitionsViaCardsTest() {
         log.info("1. Перехожу на домашнюю страницу.");
         HomePage homePage = new HomePage();
         Assert.assertTrue(homePage.isPageLoaded(), homePage.getPageName() + " не открылась");
