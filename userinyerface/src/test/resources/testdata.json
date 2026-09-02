@@ -2,7 +2,7 @@
   "emailLength": 8,
   "passwordMinLength": 10,
   "trapsInterests": "interest_selectall,interest_unselectall",
-  "trapsDomains": "other,.jpg",
+  "trapsDomains": "other",
   "avatarPath" : "images/avatar.png",
   "timerValue": "00:00:00"
 }
