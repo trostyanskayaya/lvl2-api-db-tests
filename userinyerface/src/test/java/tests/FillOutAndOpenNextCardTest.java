@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 import pages.AvatarAndInterestsForm;
 import pages.HomePage;
 import pages.MainForm;
@@ -33,6 +34,12 @@ public class FillOutAndOpenNextCardTest extends TestBase {
         mainForm.enterPassword(userData.getPassword());
         mainForm.enterEmail(userData.getEmail());
         mainForm.enterDomain(userData.getDomain());
+        SoftAssert softAssert1 = new SoftAssert();
+        softAssert1.assertEquals(mainForm.getEnterPassword(), userData.getPassword(), "Пароль введён неверно");
+        softAssert1.assertEquals(mainForm.getEnterEmail(), userData.getEmail(), "Email введён неверно");
+        softAssert1.assertEquals(mainForm.getEnterDomain(), userData.getDomain(), "Домен введён неверно");
+        softAssert1.assertAll();
+
         mainForm.clickDropdownDomain();
         String selectedDomain = mainForm.selectRandomDomain();
         Assert.assertEquals(mainForm.getSelectedDomain(), selectedDomain, "Выбран неверный домен");
@@ -46,9 +53,13 @@ public class FillOutAndOpenNextCardTest extends TestBase {
         log.info(" 4. Выбираю 2 случайных интереса");
         avatarAndInterestsForm.unselectAllInterests();
         List<String> selected = avatarAndInterestsForm.selectInterestsRandom();
+        SoftAssert softAssert2 = new SoftAssert();
+        softAssert2.assertEquals(selected.size(), avatarAndInterestsForm.getInterestsCount(), "Выбрано неверное количество интересов");
         for (String interest : selected) {
-            Assert.assertTrue(avatarAndInterestsForm.isInterestsCorrect(interest), interest + " не отмечен");
+            softAssert2.assertTrue(avatarAndInterestsForm.isInterestsCorrect(interest), interest + " не отмечен");
         }
+        softAssert2.assertAll();
+
         log.info(" 5. загружаю изображение");
         avatarAndInterestsForm.uploadAvatar();
         Assert.assertTrue(avatarAndInterestsForm.isAvatarUploaded(), "Изображение не загрузилось");

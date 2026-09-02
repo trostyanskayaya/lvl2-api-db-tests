@@ -1,7 +1,5 @@
 package utils.readers;
-
 import aquality.selenium.core.utilities.JsonSettingsFile;
-
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
@@ -16,10 +14,6 @@ public class TestDataReader {
 
     public static int getPasswordMinLength() {
         return (int) testData.getValue("/passwordMinLength");
-    }
-
-    public static int getInterestsCount() {
-        return (int) testData.getValue("/interestsCount");
     }
 
     public static List<String> getTrapsInterests() {

@@ -41,8 +41,6 @@ public class MainForm extends BaseForm {
     private final CookiesForm cookiesForm = new CookiesForm();
     private final TimerForm timerForm = new TimerForm();
 
-
-
     public MainForm() {
         super(PAGE_LOCATOR, "Главная страница - форма регистрации");
     }
@@ -63,12 +61,24 @@ public class MainForm extends BaseForm {
         emailInput.clearAndType(email);
     }
 
+    public String getEnterEmail() {
+        return emailInput.getAttribute(Attributes.VALUE.toString());
+    }
+
     public void enterDomain(String domain) {
         domainInput.clearAndType(domain);
     }
 
+    public String getEnterDomain() {
+        return domainInput.getAttribute(Attributes.VALUE.toString());
+    }
+
     public void enterPassword(String password) {
         passwordInput.clearAndType(password);
+    }
+
+    public String getEnterPassword() {
+        return passwordInput.getAttribute(Attributes.VALUE.toString());
     }
 
     public void clickDropdownDomain() {

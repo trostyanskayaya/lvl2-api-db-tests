@@ -9,6 +9,7 @@ import org.openqa.selenium.By;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import utils.RandomUtil;
+import utils.StringUtil;
 import utils.readers.TestDataReader;
 
 import java.awt.*;
@@ -31,6 +32,8 @@ public class AvatarAndInterestsForm extends BaseForm {
     private static final By UPLOAD_BUTTON = By.xpath("//a[@class='avatar-and-interests__upload-button']");
     private final IButton uploadBtn = AqualityServices.getElementFactory().getButton(UPLOAD_BUTTON, "Upload Button");
     private static final By AVATAR_IMAGE = By.xpath("//*[@class='avatar-and-interests__avatar-image']");
+    private static final By INTERESTS_TITLE = By.xpath("//*[contains(@class,'avatar-and-interests__interests-section')]//*[@class='avatar-and-interests__title']");
+    private final ILabel interestsTitle = AqualityServices.getElementFactory().getLabel(INTERESTS_TITLE, "INTERESTS TITLE");
 
     public AvatarAndInterestsForm() {
         super(PAGE_LOCATOR, "Avatar And Interests Form");
@@ -56,7 +59,7 @@ public class AvatarAndInterestsForm extends BaseForm {
         log.info("Выбираю случайные интересы");
         List<ILabel> interests = getInterests();
         List<String> selected = new ArrayList<>();
-        while (selected.size() < TestDataReader.getInterestsCount()) {
+        while (selected.size() < getInterestsCount()) {
             int index = RandomUtil.randomIndex(interests.size());
             String interestName = interests.get(index).getAttribute("for");
             if (!selected.contains(interestName)) {
@@ -103,9 +106,16 @@ public class AvatarAndInterestsForm extends BaseForm {
     }
 
     public boolean isAvatarUploaded() {
+        log.info("Проверяю наличие загруженного аватара на странице");
         ILabel avatarImage = AqualityServices.getElementFactory().getLabel(AVATAR_IMAGE, "Avatar Image",
                 ElementState.EXISTS_IN_ANY_STATE);
         avatarImage.state().waitForDisplayed();
         return avatarImage.getAttribute(Attributes.STYLE.toString()).contains("background-image");
+    }
+
+    public int getInterestsCount() {
+        log.info("Получаю требуемое количество интересов");
+        String title = interestsTitle.getText().trim();
+        return StringUtil.getInt(title);
     }
 }
