@@ -1,11 +1,10 @@
 package pages;
 
+import aquality.selenium.forms.Form;
 import org.openqa.selenium.By;
 
-public class PersonalDetailsForm extends BaseForm {
-    private static final By PAGE_LOCATOR = By.xpath("//*[@class='personal-details']");
-
+public class PersonalDetailsForm extends Form {
     public PersonalDetailsForm() {
-        super(PAGE_LOCATOR, "Personal Details Form");
+        super(By.xpath("//*[@class='personal-details']"), "Personal Details Form");
     }
 }
