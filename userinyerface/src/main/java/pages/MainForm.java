@@ -7,6 +7,7 @@ import aquality.selenium.elements.interfaces.ICheckBox;
 import aquality.selenium.elements.interfaces.ILabel;
 import aquality.selenium.elements.interfaces.ITextBox;
 import aquality.selenium.forms.Form;
+import lombok.Getter;
 import org.openqa.selenium.By;
 import utils.RandomUtil;
 import java.util.List;
@@ -21,26 +22,16 @@ public class MainForm extends Form {
     private final ITextBox dropdown = getElementFactory().getTextBox(By.xpath("//*[@class='dropdown__header']"), "Dropdown");
     private final IButton nextBtn = getElementFactory().getButton(By.xpath("//a[text()='Next']"), "Next");
     private final ICheckBox checkBox = getElementFactory().getCheckBox(CHECKBOX, "Checkbox accept-terms-conditions");
-    private final ILabel dropdownField = getElementFactory().getLabel(By.xpath("//*[@class='dropdown__field']"), "Dropdown field");
 
+    @Getter
     private final HelpForm helpForm = new HelpForm();
+    @Getter
     private final CookiesForm cookiesForm = new CookiesForm();
+    @Getter
     private final TimerForm timerForm = new TimerForm();
 
     public MainForm() {
         super(By.xpath("//*[@class='login-form']"), "Главная страница - форма регистрации");
-    }
-
-    public HelpForm getHelpForm() {
-        return helpForm;
-    }
-
-    public CookiesForm getCookiesForm() {
-        return cookiesForm;
-    }
-
-    public TimerForm getTimerForm() {
-        return timerForm;
     }
 
     public void enterEmail(String email) {
