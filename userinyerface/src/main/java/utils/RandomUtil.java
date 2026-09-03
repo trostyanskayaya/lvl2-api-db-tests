@@ -1,6 +1,8 @@
 package utils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import utils.readers.TestDataReader;
+
 import java.util.Random;
 
 public class RandomUtil {
@@ -73,5 +75,13 @@ public class RandomUtil {
 
     public static int randomIndex(int range) {
         return random.nextInt(range);
+    }
+
+    public static String generatePassword(char emailLetter) {
+        String required = RandomUtil.randomUpperCyrillic(1)
+                + RandomUtil.randomNumbers(1)
+                + emailLetter;
+        String others = randomMixed(TestDataReader.getPasswordMinLength() - required.length());
+        return mixedStr(required + others);
     }
 }

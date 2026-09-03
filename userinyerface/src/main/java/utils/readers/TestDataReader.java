@@ -16,19 +16,19 @@ public class TestDataReader {
         return (int) testData.getValue("/passwordMinLength");
     }
 
-    public static List<String> getTrapsInterests() {
-        return Arrays.asList(testData.getValue("/trapsInterests").toString().split(","));
-    }
-
-    public static List<String> getTrapsDomains() {
-        return Arrays.asList(testData.getValue("/trapsDomains").toString().split(","));
-    }
-
     public static String getAvatarPath() {
         return testData.getValue("/avatarPath").toString();
     }
 
     public static LocalTime getTimerValue() {
         return LocalTime.parse(testData.getValue("/timerValue").toString(), DateTimeFormatter.ofPattern("HH:mm:ss"));
+    }
+
+    public static int getUploadDelayMs() {
+        return (int) testData.getValue("/uploadDelayMs");
+    }
+
+    public static int getInterestsCount() {
+        return (int) testData.getValue("/interestsCount");
     }
 }

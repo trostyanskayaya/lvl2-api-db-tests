@@ -1,8 +1,10 @@
 package models;
 
+import lombok.Getter;
 import utils.RandomUtil;
 import utils.readers.TestDataReader;
 
+@Getter
 public class UserData {
     private final String email;
     private final String password;
@@ -14,31 +16,11 @@ public class UserData {
         this.domain = domain;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public String getDomain() {
-        return domain;
-    }
-
     public static UserData generate() {
         String domain = RandomUtil.randomLowerLatin(TestDataReader.getEmailLength());
         String email = RandomUtil.randomLowerLatin(TestDataReader.getEmailLength());
         char emailLetter = email.charAt(0);
-        String password = generatePassword(emailLetter);
+        String password = RandomUtil.generatePassword(emailLetter);
         return new UserData(email, password, domain);
-    }
-
-    private static String generatePassword(char emailLetter) {
-        String required = RandomUtil.randomUpperCyrillic(1)
-                + RandomUtil.randomNumbers(1)
-                + emailLetter;
-        String others = RandomUtil.randomMixed(TestDataReader.getPasswordMinLength() - required.length());
-        return RandomUtil.mixedStr(required + others);
     }
 }

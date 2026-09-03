@@ -1,8 +1,8 @@
 {
   "emailLength": 8,
   "passwordMinLength": 10,
-  "trapsInterests": "interest_selectall,interest_unselectall",
-  "trapsDomains": "other",
   "avatarPath" : "images/avatar.png",
-  "timerValue": "00:00:00"
+  "timerValue": "00:00:00",
+  "uploadDelayMs": 1000,
+  "interestsCount": 3
 }
