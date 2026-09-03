@@ -1,6 +1,5 @@
 package utils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import aquality.selenium.browser.AqualityServices;
 import utils.readers.TestDataReader;
 
 import java.util.Random;
@@ -15,7 +14,6 @@ public class RandomUtil {
 
     private static final char UPPER_CYRILLIC_BASE = 'А';
     private static final int UPPER_CYRILLIC_RANGE = 32;
-    private static final Logger log = LoggerFactory.getLogger(RandomUtil.class);
 
     private RandomUtil() {
     }
@@ -29,22 +27,22 @@ public class RandomUtil {
     }
 
     public static String randomNumbers(int length) {
-        log.trace("Составляю строку из случайных цифр длиной '{}'", length);
+        AqualityServices.getLogger().debug("Составляю строку из случайных цифр длиной '{}'", length);
         return randomChars(length, DIGIT_BASE, DIGIT_RANGE);
     }
 
     public static String randomLowerLatin(int length) {
-        log.debug("Составляю строку из случайных строчных символов латиницы");
+        AqualityServices.getLogger().debug("Составляю строку из случайных строчных символов латиницы");
         return randomChars(length, LOWER_LATIN_BASE, LOWER_LATIN_RANGE);
     }
 
     public static String randomUpperCyrillic(int length) {
-        log.debug("Составляю строку из случайных прописных символов кириллицы длиной '{}'", length);
+        AqualityServices.getLogger().debug("Составляю строку из случайных прописных символов кириллицы длиной '{}'", length);
         return randomChars(length, UPPER_CYRILLIC_BASE, UPPER_CYRILLIC_RANGE);
     }
 
     public static String randomMixed(int length) {
-        log.trace("Составляю строку из случайных символов длиной '{}'", length);
+        AqualityServices.getLogger().debug("Составляю строку из случайных символов длиной '{}'", length);
         StringBuilder builder = new StringBuilder(length);
         for (int i = 0; i < length; i++) {
             builder.append(randomMixedChar());
@@ -53,7 +51,7 @@ public class RandomUtil {
     }
 
     private static char randomMixedChar() {
-        log.trace("Выбираю случайный символ");
+        AqualityServices.getLogger().debug("Выбираю случайный символ");
         return switch (random.nextInt(3)) {
             case 0 -> (char) (DIGIT_BASE + random.nextInt(DIGIT_RANGE));
             case 1 -> (char) (LOWER_LATIN_BASE + random.nextInt(LOWER_LATIN_RANGE));
@@ -62,7 +60,7 @@ public class RandomUtil {
     }
 
     public static String mixedStr(String text) {
-        log.trace("Перемешиваю строку");
+        AqualityServices.getLogger().debug("Перемешиваю строку");
         char[] chars = text.toCharArray();
         for (int i = chars.length - 1; i > 0; i--) {
             int j = random.nextInt(i + 1);

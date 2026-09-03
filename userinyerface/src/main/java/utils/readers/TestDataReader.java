@@ -2,8 +2,6 @@ package utils.readers;
 import aquality.selenium.core.utilities.JsonSettingsFile;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Arrays;
-import java.util.List;
 
 public class TestDataReader {
     private static final JsonSettingsFile testData = new JsonSettingsFile("testdata.json");

@@ -18,13 +18,13 @@ public class FillOutAndOpenNextCardTest extends TestBase {
     public void transitionsViaCardsTest() {
         AqualityServices.getLogger().info("1. Перехожу на домашнюю страницу.");
         HomePage homePage = new HomePage();
-        Assert.assertTrue(homePage.state().waitForDisplayed(), homePage.getName() + " не открылась");
-
+        Assert.assertTrue(homePage.state().waitForDisplayed(),
+                String.format("%s не открылась", homePage.getName()));
         AqualityServices.getLogger().info("2. Кликаю по ссылке HERE для перехода на следующую страницу.");
         homePage.clickHereLink();
         MainForm mainForm = new MainForm();
-        Assert.assertTrue(mainForm.state().waitForDisplayed(), mainForm.getName() + " не открылась");
-
+        Assert.assertTrue(mainForm.state().waitForDisplayed(),
+                String.format("%s не открылась", mainForm.getName()));
         AqualityServices.getLogger().info("3. Заполняю форму и нажимаю Next.");
         UserData userData = UserData.generate();
         mainForm.enterPassword(userData.getPassword());
@@ -43,7 +43,8 @@ public class FillOutAndOpenNextCardTest extends TestBase {
         mainForm.clickNext();
         AqualityServices.getBrowser().waitForPageToLoad();
         AvatarAndInterestsForm avatarAndInterestsForm = new AvatarAndInterestsForm();
-        Assert.assertTrue(avatarAndInterestsForm.state().waitForDisplayed(), avatarAndInterestsForm.getName() + " не открылась");
+        Assert.assertTrue(avatarAndInterestsForm.state().waitForDisplayed(),
+                String.format("%s не открылась", avatarAndInterestsForm.getName()));
 
         AqualityServices.getLogger().info(" 4. Выбираю 2 случайных интереса");
         avatarAndInterestsForm.unselectAllInterests();
@@ -53,7 +54,8 @@ public class FillOutAndOpenNextCardTest extends TestBase {
         softAssert = new SoftAssert();
         softAssert.assertEquals(selected.size(), avatarAndInterestsForm.getInterestsCount(), "Выбрано неверное количество интересов");
         for (String interest : selected) {
-            softAssert.assertTrue(avatarAndInterestsForm.isInterestsCorrect(interest), interest + " не отмечен");
+            softAssert.assertTrue(avatarAndInterestsForm.isInterestsCorrect(interest),
+                    String.format("%s не отмечен", interest));
         }
         softAssert.assertAll();
 
@@ -64,6 +66,7 @@ public class FillOutAndOpenNextCardTest extends TestBase {
         avatarAndInterestsForm.clickNext();
         AqualityServices.getBrowser().waitForPageToLoad();
         PersonalDetailsForm personalDetailsForm = new PersonalDetailsForm();
-        Assert.assertTrue(personalDetailsForm.state().waitForDisplayed(), personalDetailsForm.getName() + " не открылась");
+        Assert.assertTrue(personalDetailsForm.state().waitForDisplayed(),
+                String.format("%s не открылась", personalDetailsForm.getName()));
     }
 }

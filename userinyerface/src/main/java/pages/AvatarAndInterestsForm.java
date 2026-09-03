@@ -1,6 +1,5 @@
 package pages;
 
-import aquality.selenium.browser.AqualityServices;
 import aquality.selenium.core.elements.ElementState;
 import aquality.selenium.elements.Attributes;
 import aquality.selenium.elements.interfaces.IButton;
@@ -12,15 +11,9 @@ import utils.FileUtil;
 import utils.RandomUtil;
 import utils.StringUtil;
 import utils.readers.TestDataReader;
-
 import java.awt.*;
-import java.awt.datatransfer.StringSelection;
-import java.awt.event.KeyEvent;
-import java.net.URISyntaxException;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public class AvatarAndInterestsForm extends Form {
     private final By INTERESTS = By.xpath("//label[@class='checkbox__label' " +

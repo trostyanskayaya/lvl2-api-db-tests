@@ -1,6 +1,5 @@
 package pages;
 
-import aquality.selenium.browser.AqualityServices;
 import aquality.selenium.core.elements.ElementState;
 import aquality.selenium.elements.Attributes;
 import aquality.selenium.elements.interfaces.IButton;
@@ -10,9 +9,6 @@ import aquality.selenium.elements.interfaces.ITextBox;
 import aquality.selenium.forms.Form;
 import org.openqa.selenium.By;
 import utils.RandomUtil;
-import utils.readers.TestDataReader;
-
-import java.util.ArrayList;
 import java.util.List;
 
 public class MainForm extends Form {
@@ -103,7 +99,7 @@ public class MainForm extends Form {
     }
 
     public boolean isTermsAccepted() {
-        return !getElementFactory().getCheckBox(CHECKBOX, "Checkbox accept-terms-conditions",
+        return !getElementFactory().getCheckBox(CHECKBOX, "accept-terms-conditions",
                 ElementState.EXISTS_IN_ANY_STATE).isChecked();
     }
 }

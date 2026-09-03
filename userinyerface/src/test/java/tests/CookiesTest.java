@@ -17,11 +17,9 @@ public class CookiesTest extends TestBase {
         AqualityServices.getLogger().info("2. Кликаю по ссылке HERE для перехода на следующую страницу.");
         homePage.clickHereLink();
         MainForm mainForm = new MainForm();
-        Assert.assertTrue(mainForm.state().waitForDisplayed(), mainForm.getName() + " не открылась");
+        Assert.assertTrue(mainForm.state().waitForDisplayed(), String.format("%s не открылась", mainForm.getName()));
 
         AqualityServices.getLogger().info("3. Принимаю cookies");
-        Assert.assertTrue(mainForm.getCookiesForm().state().waitForDisplayed(), mainForm.getCookiesForm().getName() + " не открылась");
-        mainForm.getCookiesForm().accept();
-        Assert.assertTrue(mainForm.getCookiesForm().state().waitForNotDisplayed(), mainForm.getCookiesForm().getName() + " не закрылась");
-    }
+        Assert.assertTrue(mainForm.getCookiesForm().state().waitForDisplayed(), String.format("%s не открылась", mainForm.getCookiesForm().getName()));        mainForm.getCookiesForm().accept();
+        Assert.assertTrue(mainForm.getCookiesForm().state().waitForNotDisplayed(), String.format("%s не закрылась", mainForm.getCookiesForm().getName()));    }
 }
