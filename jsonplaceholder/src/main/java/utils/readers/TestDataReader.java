@@ -19,4 +19,16 @@ public class TestDataReader {
     public static int getNonExistentPostId() {
         return (int) testData.getValue("/nonExistentPostId");
     }
+
+    public static int getTitleLength() {
+        return (int) testData.getValue("/titleLength");
+    }
+
+    public static int getBodyLength() {
+        return (int) testData.getValue("/bodyLength");
+    }
+
+    public static int getCreatePostUserId() {
+        return (int) testData.getValue("/createPostUserId");
+    }
 }

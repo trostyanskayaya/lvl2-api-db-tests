@@ -1,5 +1,8 @@
 {
   "postId": 99,
   "postIdError": 150,
-  "postUserId": 10
+  "postUserId": 10,
+  "titleLength": 10,
+  "bodyLength": 30,
+  "createPostUserId": 1
 }
