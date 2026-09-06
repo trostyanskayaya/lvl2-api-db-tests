@@ -9,6 +9,14 @@
         </File>
         <Routing name="PerTest">
             <Routes pattern="$${ctx:testName}">
+                <Route key="$${ctx:testName}">
+                    <File name="PerTest-default"
+                          fileName="logs/default.log"
+                          append="false"
+                          createOnDemand="true">
+                        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level - %msg%n"/>
+                    </File>
+                </Route>
                 <Route>
                     <File name="PerTest-${ctx:testName}"
                           fileName="logs/${ctx:testName}.log"
