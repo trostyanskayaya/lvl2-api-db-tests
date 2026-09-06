@@ -5,6 +5,7 @@ import org.apache.logging.log4j.ThreadContext;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
+import utils.ApiUtil;
 import utils.Specifications;
 import utils.readers.ConfigReader;
 

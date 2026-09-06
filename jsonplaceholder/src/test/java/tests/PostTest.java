@@ -1,26 +1,28 @@
 package tests;
 
 import aquality.selenium.browser.AqualityServices;
-import base.TestBase;
+import base.PostTestBase;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
 import models.Post;
+import models.PostCreate;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import utils.ApiUtil;
 import utils.Specifications;
+import utils.readers.RandomUtil;
 import utils.readers.TestDataReader;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-public class PostTest extends TestBase {
+public class PostTest extends PostTestBase {
     private SoftAssert softAssert;
 
-    @Test
+    @Test (priority = 1)
     public void getAllPostsTest() {
         AqualityServices.getLogger().info("1. Send a GET request to retrieve all posts (/posts).");
         Response response = ApiUtil.get("/posts");
@@ -36,7 +38,7 @@ public class PostTest extends TestBase {
 
     }
 
-    @Test
+    @Test (priority = 2)
     public void getPostTest() {
         AqualityServices.getLogger().info("2. Send a GET request to retrieve the post with id=99 (/posts/99).");
         Response response = ApiUtil.get(String.format("/posts/%d", TestDataReader.getPostId()));
@@ -54,7 +56,7 @@ public class PostTest extends TestBase {
         softAssert.assertAll();
     }
 
-    @Test
+    @Test (priority = 3)
     public void getPostErrorTest() {
         AqualityServices.getLogger().info("3. Send a GET request to retrieve the post with id=150 (/posts/150).");
         Response response = ApiUtil.get(String.format("/posts/%d", TestDataReader.getPostIdError()));
@@ -69,5 +71,26 @@ public class PostTest extends TestBase {
         }
     }
 
+    @Test (priority = 4)
+    public void createRandomPostTest() {
+        AqualityServices.getLogger().info("4. Send a POST request to create " +
+                "a message with a random body and a random title (/posts).");
+        PostCreate createPost = new PostCreate(TestDataReader.getCreatePostUserId(),
+                RandomUtil.randomLowerLatin(TestDataReader.getTitleLength()),
+                RandomUtil.randomLowerLatin(TestDataReader.getBodyLength()));
 
+        Response response = ApiUtil.post("/posts", createPost);
+        response.then().spec(Specifications.responseSpec(201));
+        Assert.assertTrue(response.contentType().contains("application/json"), "Response is not JSON");
+
+
+        Post post = response.as(Post.class);
+        softAssert = new SoftAssert();
+        softAssert.assertEquals(createPost.getTitle(), post.getTitle(), "title does not match");
+        softAssert.assertEquals(createPost.getBody(), post.getBody(), "body does not match");
+        softAssert.assertEquals(createPost.getUserId(), post.getUserId(), "userId does not match");
+        softAssert.assertNotNull(post.getId(), "id is not present");
+        softAssert.assertAll();
+        addCreatedPostId(post.getId());
+    }
 }
