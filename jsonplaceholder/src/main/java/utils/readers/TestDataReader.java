@@ -8,6 +8,10 @@ public class TestDataReader {
         return (int) testData.getValue("/postId");
     }
 
+    public static int getPostIdError() {
+        return (int) testData.getValue("/postIdError");
+    }
+
     public static int getPostUserId() {
         return (int) testData.getValue("/postUserId");
     }

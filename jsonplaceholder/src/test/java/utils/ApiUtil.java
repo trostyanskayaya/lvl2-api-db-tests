@@ -12,11 +12,11 @@ public class ApiUtil {
         Response response = RestAssured.given()
                 .when()
                 .get(endpoint)
-                .then().log().all()
+                .then()
                 .extract()
                 .response();
-        AqualityServices.getLogger().info(String.format("Response status: %d, body: %s",
-                response.statusCode(), response.body().asString()));
+        AqualityServices.getLogger().info(String.format("Response status: %d, content-type: %s, body: %s",
+                response.statusCode(), response.contentType(), response.body().asString()));
         return response;
     }
 }
