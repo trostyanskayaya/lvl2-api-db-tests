@@ -17,7 +17,7 @@ public abstract class PostTestBase extends TestBase {
     @AfterMethod(alwaysRun = true)
     public void deleteCreatedPosts() {
         for (int id : createdPostIds) {
-            ApiUtil.delete(String.format("/%s/%d", Endpoints.POSTS.getPath(), id));
+            ApiUtil.delete(String.format("%s/%d", Endpoints.POSTS.getPath(), id));
         }
         createdPostIds.clear();
     }
