@@ -1,4 +1,4 @@
-package utils.readers;
+package utils;
 
 import aquality.selenium.browser.AqualityServices;
 

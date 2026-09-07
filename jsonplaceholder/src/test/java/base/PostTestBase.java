@@ -2,6 +2,7 @@ package base;
 
 import org.testng.annotations.AfterMethod;
 import utils.ApiUtil;
+import utils.Endpoints;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +17,7 @@ public abstract class PostTestBase extends TestBase {
     @AfterMethod(alwaysRun = true)
     public void deleteCreatedPosts() {
         for (int id : createdPostIds) {
-            ApiUtil.delete(String.format("/posts/%d", id));
+            ApiUtil.delete(String.format("/%s/%d", Endpoints.POSTS.getPath(), id));
         }
         createdPostIds.clear();
     }

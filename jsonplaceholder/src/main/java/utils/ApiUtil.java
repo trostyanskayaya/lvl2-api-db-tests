@@ -4,8 +4,6 @@ import aquality.selenium.browser.AqualityServices;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 
-import java.util.Objects;
-
 public class ApiUtil {
     private ApiUtil() {}
 

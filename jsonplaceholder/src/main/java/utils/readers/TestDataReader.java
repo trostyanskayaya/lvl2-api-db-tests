@@ -16,10 +16,6 @@ public class TestDataReader {
         return (int) testData.getValue("/postUserId");
     }
 
-    public static int getNonExistentPostId() {
-        return (int) testData.getValue("/nonExistentPostId");
-    }
-
     public static int getTitleLength() {
         return (int) testData.getValue("/titleLength");
     }

@@ -8,6 +8,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import utils.ApiUtil;
+import utils.Endpoints;
 import utils.Specifications;
 import utils.readers.TestDataReader;
 
@@ -21,7 +22,7 @@ public class UserTest extends TestBase {
     @Test (priority = 1)
     public void getAllUsersTest() {
         AqualityServices.getLogger().info("5. Send a GET request to retrieve all users (/users).");
-        Response response = ApiUtil.get("/users");
+        Response response = ApiUtil.get(Endpoints.USERS.getPath());
         response.then().spec(Specifications.responseSpec(200));
 
         Assert.assertTrue(response.contentType().contains("application/json"), "Response is not JSON");
@@ -59,7 +60,7 @@ public class UserTest extends TestBase {
     @Test (priority = 2)
     public void getExpectedUserTest() {
         AqualityServices.getLogger().info("6. Send a GET request to retrieve the user with id=5 (/users/5).");
-        Response response = ApiUtil.get(String.format("/users/%s", TestDataReader.getExpectedUserId()));
+        Response response = ApiUtil.get(String.format("%s/%d", Endpoints.USERS.getPath(), TestDataReader.getExpectedUserId()));
         response.then().spec(Specifications.responseSpec(200));
 
         AqualityServices.getLogger().info("Compare the user data with the user data obtained");

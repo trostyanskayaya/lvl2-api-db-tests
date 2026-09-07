@@ -11,8 +11,9 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import utils.ApiUtil;
+import utils.Endpoints;
 import utils.Specifications;
-import utils.readers.RandomUtil;
+import utils.RandomUtil;
 import utils.readers.TestDataReader;
 
 import java.util.Arrays;
@@ -25,7 +26,7 @@ public class PostTest extends PostTestBase {
     @Test (priority = 1)
     public void getAllPostsTest() {
         AqualityServices.getLogger().info("1. Send a GET request to retrieve all posts (/posts).");
-        Response response = ApiUtil.get("/posts");
+        Response response = ApiUtil.get(Endpoints.POSTS.getPath());
         response.then().spec(Specifications.responseSpec(200));
         Assert.assertTrue(response.contentType().contains("application/json"), "Response is not JSON");
         List<Post> posts = Arrays.asList(response.as(Post[].class));
@@ -41,7 +42,7 @@ public class PostTest extends PostTestBase {
     @Test (priority = 2)
     public void getPostTest() {
         AqualityServices.getLogger().info("2. Send a GET request to retrieve the post with id=99 (/posts/99).");
-        Response response = ApiUtil.get(String.format("/posts/%d", TestDataReader.getPostId()));
+        Response response = ApiUtil.get(String.format("%s/%d", Endpoints.POSTS.getPath(),  TestDataReader.getPostId()));
         response.then().spec(Specifications.responseSpec(200));
         Assert.assertTrue(response.contentType().contains("application/json"), "Response is not JSON");
 
@@ -59,7 +60,7 @@ public class PostTest extends PostTestBase {
     @Test (priority = 3)
     public void getPostErrorTest() {
         AqualityServices.getLogger().info("3. Send a GET request to retrieve the post with id=150 (/posts/150).");
-        Response response = ApiUtil.get(String.format("/posts/%d", TestDataReader.getPostIdError()));
+        Response response = ApiUtil.get(String.format("%s/%d", Endpoints.POSTS.getPath(), TestDataReader.getPostIdError()));
         response.then().spec(Specifications.responseSpec(404));
         Assert.assertTrue(response.contentType().contains("application/json"), "Response is not JSON");
 
@@ -79,7 +80,7 @@ public class PostTest extends PostTestBase {
                 RandomUtil.randomLowerLatin(TestDataReader.getTitleLength()),
                 RandomUtil.randomLowerLatin(TestDataReader.getBodyLength()));
 
-        Response response = ApiUtil.post("/posts", createPost);
+        Response response = ApiUtil.post(Endpoints.POSTS.getPath(), createPost);
         response.then().spec(Specifications.responseSpec(201));
         Assert.assertTrue(response.contentType().contains("application/json"), "Response is not JSON");
 
