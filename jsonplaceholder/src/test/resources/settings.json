@@ -1,17 +1,6 @@
 {
   "baseUrl": "https://jsonplaceholder.typicode.com",
-  "browserName": "chrome",
-  "isRemote": false,
-  "timeouts": {
-    "timeoutImplicit": 0,
-    "timeoutCondition": 10,
-    "timeoutPageLoad": 30
-  },
   "logger": {
     "language": "en"
-  },
-  "retry": {
-    "number": 2,
-    "pollingInterval": 300
   }
 }
