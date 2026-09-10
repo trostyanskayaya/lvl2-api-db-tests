@@ -1,7 +1,7 @@
 package utils.readers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import models.TestData;
+import dto.TestData;
 
 import java.io.IOException;
 import java.io.InputStream;

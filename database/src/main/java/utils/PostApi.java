@@ -1,7 +1,7 @@
 package utils;
 
-import models.Post;
-import models.PostCreate;
+import dto.Post;
+import dto.PostCreate;
 
 public class PostApi {
     public ApiResponse<Post[]> getAll() {

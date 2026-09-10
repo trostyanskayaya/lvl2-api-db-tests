@@ -4,11 +4,13 @@ import aquality.selenium.browser.AqualityServices;
 import base.PostBase;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import db.entities.StatusEntity;
+import db.repositories.StatusRep;
 import io.restassured.http.ContentType;
-import models.Post;
-import models.PostCreate;
-import models.TestData;
-import models.User;
+import dto.Post;
+import dto.PostCreate;
+import dto.TestData;
+import dto.User;
 import org.apache.http.HttpStatus;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -28,6 +30,14 @@ public class PostUserTest extends PostBase {
     private final PostApi postApi = new PostApi();
     private final UserApi userApi = new UserApi();
     private User expectedUser;
+    private final StatusRep statusRep = new StatusRep();
+
+    @Test
+    public void testFindAll() {
+        List<StatusEntity> statuses = statusRep.findAll();
+        Assert.assertFalse(statuses.isEmpty(), "Status list should not be empty");
+        statuses.forEach(s -> System.out.println(s.getId() + " - " + s.getName()));
+    }
 
     @Test
     public void jsonPlaceholderTest() {

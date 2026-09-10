@@ -1,6 +1,6 @@
 package utils;
 
-import models.User;
+import dto.User;
 
 public class UserApi {
     public ApiResponse<User[]> getAll() {
