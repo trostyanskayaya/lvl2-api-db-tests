@@ -1,0 +1,75 @@
+package db.repositories;
+
+import db.HibernateUtil;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+
+import java.util.List;
+
+public abstract class AbstractRep<T> implements CrudRepository<T> {
+    private final Class<T> clazz;
+
+    protected AbstractRep(Class<T> clazz) {
+        this.clazz = clazz;
+    }
+
+
+    @Override
+    public void save(T entity) {
+        Transaction transaction = null;
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+            session.persist(entity);
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            throw e;
+        }
+    }
+
+    @Override
+    public void update(T entity) {
+        Transaction transaction = null;
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+            session.merge(entity);
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            throw e;
+        }
+    }
+
+    @Override
+    public void delete(T entity) {
+        Transaction transaction = null;
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+            session.remove(entity);
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            throw e;
+        }
+    }
+
+    @Override
+    public T findById(long id) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.get(clazz, id);
+        }
+    }
+
+    @Override
+    public List<T> findAll() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.createQuery(String.format("from {}", clazz.getName()), clazz).getResultList();
+        }
+    }
+}
