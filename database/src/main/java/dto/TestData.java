@@ -13,4 +13,7 @@ public class TestData {
     private int bodyLength;
     private int createPostUserId;
     private User expectedUser;
+    private String projectName;
+    private String authorName;
+    private String authorLogin;
 }
