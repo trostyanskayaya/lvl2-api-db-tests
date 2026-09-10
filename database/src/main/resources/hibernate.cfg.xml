@@ -13,5 +13,11 @@
 
         <property name="hibernate.show_sql">true</property>
         <property name="hibernate.format_sql">true</property>
+
+        <mapping class="db.entities.AuthorEntity"/>
+        <mapping class="db.entities.ProjectEntity"/>
+        <mapping class="db.entities.SessionEntity"/>
+        <mapping class="db.entities.StatusEntity"/>
+        <mapping class="db.entities.TestEntity"/>
     </session-factory>
 </hibernate-configuration>
