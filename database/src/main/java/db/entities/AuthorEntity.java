@@ -14,12 +14,12 @@ public class AuthorEntity {
     @Column(name = "id")
     private long id;
 
-    @Column(name = "name")
+    @Column(name = "name", nullable = false)
     private String name;
 
-    @Column(name = "login", unique = true)
+    @Column(name = "login", unique = true, nullable = false)
     private String login;
 
-    @Column(name = "email")
+    @Column(name = "email", nullable = false)
     private String email;
 }

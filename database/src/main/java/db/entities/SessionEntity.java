@@ -17,12 +17,12 @@ public class SessionEntity {
     @Column(name = "id")
     private long id;
 
-    @Column(name = "session_key")
+    @Column(name = "session_key", nullable = false)
     private String sessionKey;
 
-    @Column(name = "created_time")
+    @Column(name = "created_time", nullable = false)
     private LocalDateTime createdTime;
 
-    @Column(name = "build_number")
+    @Column(name = "build_number", nullable = false)
     private long buildNumber;
 }
