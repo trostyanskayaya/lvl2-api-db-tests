@@ -15,12 +15,13 @@ public abstract class AbstractRep<T> implements CrudRepository<T> {
 
 
     @Override
-    public void save(T entity) {
+    public T save(T entity) {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
             session.persist(entity);
             transaction.commit();
+            return entity;
         } catch (Exception e) {
             if (transaction != null) {
                 transaction.rollback();
