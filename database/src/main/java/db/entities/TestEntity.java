@@ -35,18 +35,18 @@ public class TestEntity {
     private String browser;
 
     @ManyToOne
-    @Column (name = "status_id")
+    @JoinColumn (name = "status_id")
     private StatusEntity status;
 
     @ManyToOne
-    @Column (name = "project_id", nullable = false)
+    @JoinColumn (name = "project_id", nullable = false)
     private ProjectEntity project;
 
     @ManyToOne
-    @Column (name = "session_id", nullable = false)
+    @JoinColumn (name = "session_id", nullable = false)
     private SessionEntity session;
 
     @ManyToOne
-    @Column (name = "author_id")
+    @JoinColumn (name = "author_id")
     private AuthorEntity author;
 }
