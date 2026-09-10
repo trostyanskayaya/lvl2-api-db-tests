@@ -1,0 +1,52 @@
+package db.entities;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
+@Getter
+@Setter
+@Entity
+@Table (name = "test")
+public class TestEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private long id;
+
+    @Column(name = "name", nullable = false)
+    private String name;
+
+    @Column(name = "method_name", nullable = false)
+    private String methodName;
+
+    @Column(name = "start_time")
+    private LocalDateTime startTime;
+
+    @Column(name = "end_time")
+    private LocalDateTime endTime;
+
+    @Column(name = "env", nullable = false)
+    private String env;
+
+    @Column(name = "browser")
+    private String browser;
+
+    @ManyToOne
+    @Column (name = "status_id")
+    private StatusEntity status;
+
+    @ManyToOne
+    @Column (name = "project_id", nullable = false)
+    private ProjectEntity project;
+
+    @ManyToOne
+    @Column (name = "session_id", nullable = false)
+    private SessionEntity session;
+
+    @ManyToOne
+    @Column (name = "author_id")
+    private AuthorEntity author;
+}
