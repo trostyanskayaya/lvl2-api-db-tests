@@ -31,5 +31,6 @@
   "projectName": "jsonplaceholder",
   "authorName": "Liza Trostyanskaya",
   "authorLogin": "trostyanskayayaya",
-  "authorEmail": "trostyanskaya.e.m@gymn1sam.ru"
+  "authorEmail": "trostyanskaya.e.m@gymn1sam.ru",
+  "env": "local"
 }

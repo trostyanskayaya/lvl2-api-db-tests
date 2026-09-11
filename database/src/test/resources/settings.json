@@ -1,5 +1,6 @@
 {
   "baseUrl": "https://jsonplaceholder.typicode.com",
+  "browser": "chrome",
   "logger": {
     "language": "en"
   }

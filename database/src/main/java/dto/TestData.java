@@ -17,4 +17,5 @@ public class TestData {
     private String authorName;
     private String authorLogin;
     private String authorEmail;
+    private String env;
 }

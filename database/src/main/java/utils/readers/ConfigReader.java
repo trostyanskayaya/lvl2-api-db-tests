@@ -8,4 +8,8 @@ public class ConfigReader {
     public static String getBaseUrl() {
         return settings.getValue("/baseUrl").toString();
     }
+
+    public static String getBrowser() {
+        return settings.getValue("/browser").toString();
+    }
 }
