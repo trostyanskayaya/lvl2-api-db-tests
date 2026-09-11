@@ -32,5 +32,6 @@
   "authorName": "Liza Trostyanskaya",
   "authorLogin": "trostyanskayayaya",
   "authorEmail": "trostyanskaya.e.m@gymn1sam.ru",
-  "env": "local"
+  "env": "local",
+  "mockMaxSeconds": 30
 }

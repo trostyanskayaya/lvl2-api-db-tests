@@ -18,4 +18,5 @@ public class TestData {
     private String authorLogin;
     private String authorEmail;
     private String env;
+    private int mockMaxSeconds;
 }
