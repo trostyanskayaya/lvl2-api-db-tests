@@ -5,6 +5,7 @@ import db.entities.*;
 import db.repositories.*;
 import dto.TestData;
 import lombok.Getter;
+import utils.TestEntityUtil;
 import utils.readers.ConfigReader;
 import utils.readers.TestDataReader;
 
@@ -73,7 +74,8 @@ public class DbManager {
         test.setProject(project);
         test.setSession(session);
         test.setStatus(status);
-        testRep.save(test);
+        TestEntity saved = testRep.save(test);
+        AqualityServices.getLogger().info(String.format("Saving test: %s", TestEntityUtil.toString(saved)));
     }
 
     public List<TestEntity> getCopyTests(List<TestEntity> tests) {
