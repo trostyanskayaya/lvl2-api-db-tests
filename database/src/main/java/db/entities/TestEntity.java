@@ -1,8 +1,7 @@
 package db.entities;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
@@ -10,11 +9,14 @@ import java.time.LocalDateTime;
 @Setter
 @Entity
 @Table (name = "test")
+@Builder (toBuilder = true)
+@NoArgsConstructor
+@AllArgsConstructor
 public class TestEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-    private long id;
+    private Long id;
 
     @Column(name = "name", nullable = false)
     private String name;

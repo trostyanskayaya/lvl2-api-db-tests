@@ -5,13 +5,15 @@ import db.entities.AuthorEntity;
 import org.hibernate.Session;
 
 public class AuthorRep extends AbstractRep<AuthorEntity> {
+    private final String FIND_BY_LOGIN = "from AuthorEntity where login = :login";
+
     public AuthorRep() {
         super(AuthorEntity.class);
     }
 
     public AuthorEntity findByLogin(String login) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.createQuery("from AuthorEntity where login = :login", AuthorEntity.class)
+            return session.createQuery(FIND_BY_LOGIN, AuthorEntity.class)
                     .setParameter("login", login).uniqueResult();
         }
     }

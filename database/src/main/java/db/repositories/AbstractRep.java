@@ -7,6 +7,7 @@ import org.hibernate.Transaction;
 import java.util.List;
 
 public abstract class AbstractRep<T> implements CrudRepository<T> {
+    private final String FIND_ALL = "from %s";
     private final Class<T> clazz;
 
     protected AbstractRep(Class<T> clazz) {
@@ -31,12 +32,13 @@ public abstract class AbstractRep<T> implements CrudRepository<T> {
     }
 
     @Override
-    public void update(T entity) {
+    public T update(T entity) {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
-            session.merge(entity);
+            T merged = session.merge(entity);
             transaction.commit();
+            return merged;
         } catch (Exception e) {
             if (transaction != null) {
                 transaction.rollback();
@@ -70,7 +72,7 @@ public abstract class AbstractRep<T> implements CrudRepository<T> {
     @Override
     public List<T> findAll() {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.createQuery(String.format("from %s", clazz.getSimpleName()), clazz).getResultList();
+            return session.createQuery(String.format(FIND_ALL, clazz.getSimpleName()), clazz).getResultList();
         }
     }
 }

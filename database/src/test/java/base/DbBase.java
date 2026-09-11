@@ -1,6 +1,7 @@
 package base;
 
 import db.DbManager;
+import lombok.Getter;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
@@ -11,6 +12,7 @@ import java.lang.reflect.Method;
 import java.time.LocalDateTime;
 
 public class DbBase extends TestBase {
+    @Getter
     private final DbManager dbManager = new DbManager();
     private LocalDateTime testStartTime;
 

@@ -13,7 +13,7 @@ public class SessionEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-    private long id;
+    private Long id;
 
     @Column(name = "session_key", nullable = false)
     private String sessionKey;
@@ -22,5 +22,5 @@ public class SessionEntity {
     private LocalDateTime createdTime;
 
     @Column(name = "build_number", nullable = false)
-    private long buildNumber;
+    private Long buildNumber;
 }
