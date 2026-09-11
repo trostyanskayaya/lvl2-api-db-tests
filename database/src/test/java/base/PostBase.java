@@ -7,7 +7,7 @@ import utils.Endpoints;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class PostBase extends TestBase {
+public abstract class PostBase extends DbBase {
     private final List<Integer> createdPostIds = new ArrayList<>();
 
     protected void addCreatedPostId(int id) {

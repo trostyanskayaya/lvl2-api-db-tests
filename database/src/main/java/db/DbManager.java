@@ -19,7 +19,6 @@ public class DbManager {
     private AuthorEntity author;
     private ProjectEntity project;
     private SessionEntity session;
-    private StatusEntity status;
 
     public void setUp(TestData testData) {
         AqualityServices.getLogger().info(String.format("Looking for author: %s", testData.getAuthorLogin()));

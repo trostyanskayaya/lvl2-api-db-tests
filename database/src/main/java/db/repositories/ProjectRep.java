@@ -1,7 +1,6 @@
 package db.repositories;
 
 import db.HibernateUtil;
-import db.entities.AuthorEntity;
 import db.entities.ProjectEntity;
 import org.hibernate.Session;
 
