@@ -19,9 +19,9 @@ public abstract class AbstractRep<T> implements CrudRepository<T> {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
-            session.persist(entity);
+            T merged = session.merge(entity);
             transaction.commit();
-            return entity;
+            return merged;
         } catch (Exception e) {
             if (transaction != null) {
                 transaction.rollback();
@@ -70,7 +70,7 @@ public abstract class AbstractRep<T> implements CrudRepository<T> {
     @Override
     public List<T> findAll() {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.createQuery(String.format("from {}", clazz.getName()), clazz).getResultList();
+            return session.createQuery(String.format("from %s", clazz.getSimpleName()), clazz).getResultList();
         }
     }
 }
