@@ -23,4 +23,8 @@ public class RandomUtil {
         AqualityServices.getLogger().debug("Составляю строку из случайных строчных символов латиницы");
         return randomChars(length, LOWER_LATIN_BASE, LOWER_LATIN_RANGE);
     }
+
+    public static int randomInt(int max) {
+        return random.nextInt(max);
+    }
 }
