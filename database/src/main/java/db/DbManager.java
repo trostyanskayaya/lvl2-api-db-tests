@@ -4,10 +4,13 @@ import aquality.selenium.browser.AqualityServices;
 import db.entities.*;
 import db.repositories.*;
 import dto.TestData;
+import lombok.Getter;
 import utils.readers.ConfigReader;
 import utils.readers.TestDataReader;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DbManager {
     private final StatusRep statusRep = new StatusRep();
@@ -16,7 +19,9 @@ public class DbManager {
     private final SessionRep sessionRep = new SessionRep();
     private final TestRep testRep = new TestRep();
 
+    @Getter
     private AuthorEntity author;
+    @Getter
     private ProjectEntity project;
     private SessionEntity session;
 
@@ -69,5 +74,37 @@ public class DbManager {
         test.setSession(session);
         test.setStatus(status);
         testRep.save(test);
+    }
+
+    public List<TestEntity> getCopyTests(List<TestEntity> tests) {
+         List<TestEntity> copiesTests = new ArrayList<>();
+         for (TestEntity test : tests) {
+             TestEntity copy = test.toBuilder()
+                     .id(null)
+                     .author(author)
+                     .project(project)
+                     .session(session)
+                     .build();
+             copiesTests.add(testRep.save(copy));
+         }
+         return copiesTests;
+    }
+
+    public void deleteTests(List<TestEntity> tests) {
+        for (TestEntity test : tests) {
+            testRep.delete(test);
+        }
+    }
+
+    public List<TestEntity> updateTests(List<TestEntity> newTests) {
+        List<TestEntity> updated = new ArrayList<>();
+        for (TestEntity test : newTests) {
+            updated.add(testRep.update(test));
+        }
+        return updated;
+    }
+
+    public List<TestEntity> findTestsWithIdenticalDigitsTogetherInId() {
+        return testRep.findWithIdenticalDigitsTogetherInId();
     }
 }
