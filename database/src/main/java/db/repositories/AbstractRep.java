@@ -63,13 +63,6 @@ public abstract class AbstractRep<T> implements CrudRepository<T> {
     }
 
     @Override
-    public T findById(long id) {
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.get(clazz, id);
-        }
-    }
-
-    @Override
     public List<T> findAll() {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             return session.createQuery(String.format(FIND_ALL, clazz.getSimpleName()), clazz).getResultList();
