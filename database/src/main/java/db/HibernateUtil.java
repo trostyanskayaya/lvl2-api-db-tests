@@ -14,10 +14,4 @@ public class HibernateUtil {
         }
         return sessionFactory;
     }
-
-    public static void shutdown() {
-        if (sessionFactory != null) {
-            sessionFactory.close();
-        }
-    }
 }
