@@ -1,11 +1,8 @@
 package db.repositories;
 
-import db.HibernateUtil;
 import db.entities.AuthorEntity;
-import org.hibernate.Session;
 
 public class AuthorRep extends AbstractRep<AuthorEntity> {
-    private final String FIND_BY_LOGIN = "from AuthorEntity where login = :login";
     private static final String LOGIN_PARAM = "login";
 
     public AuthorRep() {
@@ -13,9 +10,11 @@ public class AuthorRep extends AbstractRep<AuthorEntity> {
     }
 
     public AuthorEntity findByLogin(String login) {
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.createQuery(FIND_BY_LOGIN, AuthorEntity.class)
-                    .setParameter(LOGIN_PARAM, login).uniqueResult();
-        }
+        return findByField(LOGIN_PARAM, login);
+    }
+
+    public AuthorEntity getOrCreate(AuthorEntity author) {
+        author = findByLogin(author.getLogin());
+        return author != null ? author : save(author);
     }
 }

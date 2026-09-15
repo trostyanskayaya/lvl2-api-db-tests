@@ -6,6 +6,7 @@ import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
+import utils.Statuses;
 import utils.readers.TestDataReader;
 
 import java.lang.reflect.Method;
@@ -28,12 +29,12 @@ public class DbBase extends TestBase {
 
     @AfterMethod(alwaysRun = true)
     public void saveResult(ITestResult result) {
-        String statusResult = switch (result.getStatus()) {
-            case ITestResult.SUCCESS -> "PASSED";
-            case ITestResult.FAILURE -> "FAILED";
-            case ITestResult.SKIP -> "SKIPPED";
+        Statuses status = switch (result.getStatus()) {
+            case ITestResult.SUCCESS -> Statuses.PASSED;
+            case ITestResult.FAILURE -> Statuses.FAILED;
+            case ITestResult.SKIP -> Statuses.SKIPPED;
             default -> throw new IllegalStateException("Unexpected value: " + result.getStatus());
         };
-        dbManager.saveTestData(result.getName(), result.getMethod().getMethodName(), testStartTime, statusResult);
+        dbManager.saveTestData(result.getName(), result.getMethod().getMethodName(), testStartTime, status.name());
     }
 }

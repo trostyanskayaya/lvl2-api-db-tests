@@ -28,28 +28,16 @@ public class DbManager {
 
     public void setUp(TestData testData) {
         AqualityServices.getLogger().info(String.format("Looking for author: %s", testData.getAuthorLogin()));
-        author = authorRep.findByLogin(testData.getAuthorLogin());
-        if (author == null) {
-            AqualityServices.getLogger().info("Author not found, creating a new");
-            author = new AuthorEntity();
-            author.setLogin(testData.getAuthorLogin());
-            author.setEmail(testData.getAuthorEmail());
-            author.setName(testData.getAuthorName());
-            author = authorRep.save(author);
-        } else {
-            AqualityServices.getLogger().info(String.format("Author found: %s", author.getName()));
-        }
+        AuthorEntity newAuthor = new AuthorEntity();
+        newAuthor.setLogin(testData.getAuthorLogin());
+        newAuthor.setEmail(testData.getAuthorEmail());
+        newAuthor.setName(testData.getAuthorName());
+        author = authorRep.getOrCreate(newAuthor);
 
         AqualityServices.getLogger().info(String.format("Looking for project: %s", testData.getProjectName()));
-        project = projectRep.findByName(testData.getProjectName());
-        if (project == null) {
-            AqualityServices.getLogger().info("Project not found, creating new");
-            project = new ProjectEntity();
-            project.setName(testData.getProjectName());
-            project = projectRep.save(project);
-        } else {
-            AqualityServices.getLogger().info(String.format("Project found: %s", project.getName()));
-        }
+        ProjectEntity newProject = new ProjectEntity();
+        newProject.setName(testData.getProjectName());
+        project = projectRep.getOrCreate(newProject);
 
         AqualityServices.getLogger().info("Creating new session");
         session = new SessionEntity();
@@ -90,23 +78,5 @@ public class DbManager {
              copiesTests.add(testRep.save(copy));
          }
          return copiesTests;
-    }
-
-    public void deleteTests(List<TestEntity> tests) {
-        for (TestEntity test : tests) {
-            testRep.delete(test);
-        }
-    }
-
-    public List<TestEntity> updateTests(List<TestEntity> newTests) {
-        List<TestEntity> updated = new ArrayList<>();
-        for (TestEntity test : newTests) {
-            updated.add(testRep.update(test));
-        }
-        return updated;
-    }
-
-    public List<TestEntity> findTestsWithIdenticalDigitsTogetherInId() {
-        return testRep.findWithIdenticalDigitsTogetherInId();
     }
 }

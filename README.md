@@ -72,6 +72,9 @@ mvn test
 ```
 
 ## Конфигурация
+Перед запуском заполни в `src/main/resources/hibernate.cfg.xml`:
+- `hibernate.connection.username` - имя пользователя MySQL
+- `hibernate.connection.password` - пароль MySQL
 
 Файл `src/main/resources/testdata.json`:
 ```json

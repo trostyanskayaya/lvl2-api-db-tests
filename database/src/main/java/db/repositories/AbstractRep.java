@@ -1,6 +1,7 @@
 package db.repositories;
 
 import db.HibernateUtil;
+import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
@@ -14,6 +15,12 @@ public abstract class AbstractRep<T> implements CrudRepository<T> {
         this.clazz = clazz;
     }
 
+    protected T findByField(String name, String value) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.createQuery(String.format("from %s where %s = :value", clazz.getSimpleName(), name), clazz)
+                    .setParameter("value", value).uniqueResult();
+        }
+    }
 
     @Override
     public T save(T entity) {
@@ -23,11 +30,11 @@ public abstract class AbstractRep<T> implements CrudRepository<T> {
             T merged = session.merge(entity);
             transaction.commit();
             return merged;
-        } catch (Exception e) {
+        } catch (HibernateException hibernateException) {
             if (transaction != null) {
                 transaction.rollback();
             }
-            throw e;
+            throw hibernateException;
         }
     }
 
@@ -39,11 +46,11 @@ public abstract class AbstractRep<T> implements CrudRepository<T> {
             T merged = session.merge(entity);
             transaction.commit();
             return merged;
-        } catch (Exception e) {
+        } catch (HibernateException hibernateException) {
             if (transaction != null) {
                 transaction.rollback();
             }
-            throw e;
+            throw hibernateException;
         }
     }
 
@@ -54,11 +61,11 @@ public abstract class AbstractRep<T> implements CrudRepository<T> {
             transaction = session.beginTransaction();
             session.remove(entity);
             transaction.commit();
-        } catch (Exception e) {
+        } catch (HibernateException hibernateException) {
             if (transaction != null) {
                 transaction.rollback();
             }
-            throw e;
+            throw hibernateException;
         }
     }
 

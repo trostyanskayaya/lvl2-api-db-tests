@@ -32,7 +32,7 @@ public class TestDataProcessingTest extends CopiesBase {
         AqualityServices.getLogger().info("Mock tests");
         MockUtil.mockTests(copiedTests);
         AqualityServices.getLogger().info("Updating tests in DB");
-        copiedTests = getDbManager().updateTests(copiedTests);
+        copiedTests = copiedTests.stream().map(testRep::update).toList();
         copiedTests.forEach(test -> AqualityServices.getLogger().info(
                 String.format("Updated test: %s", TestEntityUtil.toString(test))));
     }
