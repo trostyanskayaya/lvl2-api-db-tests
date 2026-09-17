@@ -1,0 +1,35 @@
+{
+  "browserName": "chrome",
+  "apiBaseUrl": "https://cloud-api.yandex.net",
+  "baseUrl": "https://disk.yandex.ru/",
+  "isRemote": false,
+  "isElementHighlightEnabled": true,
+  "driverSettings": {
+    "chrome": {
+      "startArguments": [
+        "--start-maximized",
+        "--disable-search-engine-choice-screen"
+      ]
+    },
+    "firefox": {
+      "startArguments": [
+        "--start-maximized"
+      ]
+    }
+  },
+  "timeouts": {
+    "timeoutImplicit": 0,
+    "timeoutCondition": 15,
+    "timeoutScript": 10,
+    "timeoutPageLoad": 30,
+    "timeoutPollingInterval": 300,
+    "timeoutCommand": 10
+  },
+  "retry": {
+    "number": 2,
+    "pollingInterval": 300
+  },
+  "logger": {
+    "language": "en"
+  }
+}

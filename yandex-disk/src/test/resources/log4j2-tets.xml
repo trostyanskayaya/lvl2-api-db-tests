@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss} %-5level - %msg%n"/>
+        </Console>
+        <File name="File" fileName="logs/test-run.log" append="false" createOnDemand="true">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level - %msg%n"/>
+        </File>
+        <Routing name="PerTest">
+            <Routes pattern="$${ctx:testName}">
+                <Route>
+                    <File name="PerTest-${ctx:testName}"
+                          fileName="logs/${ctx:testName}.log"
+                          append="false"
+                          createOnDemand="true">
+                        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level - %msg%n"/>
+                    </File>
+                </Route>
+                <Route key="$${ctx:testName}">
+                    <File name="PerTest-default"
+                          fileName="logs/default.log"
+                          append="false"
+                          createOnDemand="true">
+                        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level - %msg%n"/>
+                    </File>
+                </Route>
+            </Routes>
+        </Routing>
+    </Appenders>
+    <Loggers>
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+            <AppenderRef ref="PerTest"/>
+        </Root>
+    </Loggers>
+</Configuration>
