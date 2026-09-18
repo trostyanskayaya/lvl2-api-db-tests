@@ -13,6 +13,11 @@ public class DiskPage extends Form {
                 .state().waitForDisplayed();
     }
 
+    public boolean isFileAbsent(String fileName) {
+        return getElementFactory().getLabel(By.xpath(String.format("//*[@aria-label='%s']", fileName)), fileName)
+                .state().waitForNotDisplayed();
+    }
+
     public void openFile(String fileName) {
         getElementFactory().getLabel(By.xpath(String.format("//*[@aria-label='%s']", fileName)), fileName)
                 .getMouseActions().doubleClick();

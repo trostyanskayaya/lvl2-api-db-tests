@@ -5,7 +5,8 @@ import lombok.Getter;
 @Getter
 public enum DiskApiParams {
     PATH("path"),
-    OVERWRITE("overwrite");
+    OVERWRITE("overwrite"),
+    FROM("from");
 
     private final String value;
 
