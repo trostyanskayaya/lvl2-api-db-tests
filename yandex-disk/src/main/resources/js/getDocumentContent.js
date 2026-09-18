@@ -1,0 +1,1 @@
+return document.querySelector('.__page-1').shadowRoot.querySelector('p').textContent
