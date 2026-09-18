@@ -2,5 +2,6 @@
   "fileNameLength": 8,
   "textLength": 50,
   "txtExtension": ".txt",
-  "jpgExtension": ".jpg"
+  "jpgExtension": ".jpg",
+  "testImageName": "test-image"
 }

@@ -10,4 +10,5 @@ public class TestData {
     private int textLength;
     private String txtExtension;
     private String jpgExtension;
+    private String testImageName;
 }
