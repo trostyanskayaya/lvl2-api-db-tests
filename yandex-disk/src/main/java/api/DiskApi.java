@@ -1,7 +1,6 @@
 package api;
 
 import dto.UploadLinkResponse;
-import io.restassured.http.ContentType;
 import utils.ApiResponse;
 import utils.ApiUtil;
 import utils.DiskApiParams;
@@ -13,7 +12,7 @@ import java.util.Map;
 public class DiskApi {
     private DiskApi() {}
 
-    public static ApiResponse<String> uploadFile(String uploadUrl, byte[] content, ContentType contentType) {
+    public static ApiResponse<String> uploadFile(String uploadUrl, byte[] content, String contentType) {
         return new ApiResponse<>(ApiUtil.put(uploadUrl, content, contentType), String.class);
     }
 

@@ -2,7 +2,6 @@ package utils;
 
 import aquality.selenium.browser.AqualityServices;
 import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
 import java.util.Map;
@@ -64,7 +63,7 @@ public class ApiUtil {
         return response;
     }
 
-    public static Response put(String endpoint, byte[] body, ContentType contentType) {
+    public static Response put(String endpoint, byte[] body, String contentType) {
         AqualityServices.getLogger().info(String.format("PUT %s", endpoint));
         Response response = RestAssured.given()
                 .contentType(contentType)
