@@ -10,10 +10,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import pages.*;
-import utils.ApiResponse;
-import utils.FileUtil;
-import utils.RandomUtil;
-import utils.ResourceDir;
+import utils.*;
 import utils.readers.ConfigReader;
 import utils.readers.TestDataReader;
 
@@ -59,7 +56,7 @@ public class YandexDiskTest extends TestBase {
         ApiResponse<String> uploadResponse = DiskApi.uploadFile(
                 uploadLinkResponse.getBody().getHref(),
                 fileContent.getBytes(),
-                ContentType.TEXT);
+                ContentType.TEXT.toString());
         Assert.assertEquals(uploadResponse.getStatusCode(), HttpStatus.SC_CREATED, String.format("File upload status code is not %d", HttpStatus.SC_CREATED));
 
         AqualityServices.getLogger().info("4. Check file appeared on disk without page refresh");
@@ -103,8 +100,22 @@ public class YandexDiskTest extends TestBase {
                 HttpStatus.SC_OK, String.format("Get upload link status code is not %d", HttpStatus.SC_OK));
 
         ApiResponse<String> imageUploadResponse = DiskApi.uploadFile(imageUploadLinkResponse.getBody().getHref(),
-                fileContent.getBytes(), ContentType.BINARY);
+                image, ContentTypes.IMAGE_JPEG.getValue());
         Assert.assertEquals(imageUploadResponse.getStatusCode(), HttpStatus.SC_CREATED,
                 String.format("Image upload status code is not %d", HttpStatus.SC_CREATED));
+
+        AqualityServices.getLogger().info("9. Open image and verify it matches uploaded");
+        diskPage.openFile(newFileName);
+        ImagePage imagePage = new ImagePage();
+        softAssert = new SoftAssert();
+        softAssert.assertTrue(imagePage.state().waitForDisplayed(),
+                String.format("%s is not opened", imagePage.getName()));
+        softAssert.assertTrue(imagePage.getImageSrc().contains(newFileName),
+                String.format("Image src does not contain file name %s", newFileName));
+        softAssert.assertAll();
+        imagePage.close();
+        Assert.assertTrue(imagePage.state().waitForNotDisplayed(), String.format("%S is not closed", imagePage.getName()));
+
+
     }
 }
