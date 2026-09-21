@@ -1,6 +1,8 @@
 package pages;
 
 import aquality.selenium.browser.AqualityServices;
+import aquality.selenium.elements.Attributes;
+import aquality.selenium.elements.interfaces.IButton;
 import aquality.selenium.elements.interfaces.ILabel;
 import aquality.selenium.forms.Form;
 import org.openqa.selenium.By;
@@ -11,8 +13,12 @@ import utils.readers.TestDataReader;
 
 public class DiskPage extends Form {
     private final ILabel trashItem = getElementFactory().getLabel(By.id("/trash"), "Trash");
-    private final String FILE_LOCATOR = "//*[@aria-label='%s']";
+    private final String FILE_LOCATOR = "//*[@aria-label='%s']/ancestor::*[@role='row']";
     private final String FILE_IMG_LOCATOR = "//img[contains(@src,'filename=%s')]";
+    private final IButton sortButton = getElementFactory().getButton(
+            By.xpath("//button[@aria-multiselectable='true']"), "Sort button");
+    private final ILabel filesMenuItem = getElementFactory().getLabel(
+            By.id("/disk"), "Files menu item");
 
     public DiskPage() {
         super(By.xpath("//a[@data-testid='orb-service-header']"), "Disk Page");
@@ -35,7 +41,7 @@ public class DiskPage extends Form {
 
     public void dragFileToTrash(String fileName) {
         ILabel file = getElementFactory().getLabel(By.xpath(
-                String.format(FILE_IMG_LOCATOR, fileName)), fileName);
+                String.format(FILE_LOCATOR, fileName)), fileName);
         file.state().waitForDisplayed();
         trashItem.state().waitForDisplayed();
         JsUtil.executeScript("scrollToCenter.js", trashItem.getElement());
@@ -59,4 +65,21 @@ public class DiskPage extends Form {
         actions.release().perform();
 
     }
+
+    public void clickFiles() {
+        filesMenuItem.click();
+    }
+
+    public void clickTrash() {
+        trashItem.click();
+    }
+
+    public void refreshFilesListSorted() {
+        sortButton.click();
+        getElementFactory().getLabel(
+                By.xpath("//*[@role='group']//*[@aria-selected='false']"), "Sort option").click();
+        sortButton.click();
+
+    }
+
 }
