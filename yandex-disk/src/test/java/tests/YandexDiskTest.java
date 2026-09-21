@@ -3,6 +3,7 @@ package tests;
 import api.DiskApi;
 import aquality.selenium.browser.AqualityServices;
 import base.TestBase;
+import dto.ResourceResponse;
 import dto.UploadLinkResponse;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
@@ -13,6 +14,8 @@ import pages.*;
 import utils.*;
 import utils.readers.ConfigReader;
 import utils.readers.TestDataReader;
+
+import java.util.List;
 
 public class YandexDiskTest extends TestBase {
     private SoftAssert softAssert;
@@ -116,6 +119,39 @@ public class YandexDiskTest extends TestBase {
         imagePage.close();
         Assert.assertTrue(imagePage.state().waitForNotDisplayed(), String.format("%S is not closed", imagePage.getName()));
 
+        AqualityServices.getLogger().info("10. Drag image to trash");
+        diskPage.dragFileToTrash(newFileName);
+        Assert.assertTrue(diskPage.isFileAbsent(newFileName),
+                String.format("File %s is still present on disk after drag to trash", newFileName));
 
+        AqualityServices.getLogger().info("11. Check file is in trash via API");
+        AqualityServices.getConditionalWait().waitFor(() -> {
+            ApiResponse<ResourceResponse> response = DiskApi.getTrashResources();
+            if (response.getStatusCode() != HttpStatus.SC_OK) return false;
+            List<ResourceResponse> items = response.getBody().getEmbedded().getItems();
+            return items != null && items.stream().anyMatch(item -> newFileName.equals(item.getName()));
+        }, "File appears in trash");
+        ApiResponse<ResourceResponse> trashListResponse = DiskApi.getTrashResources();
+        Assert.assertEquals(trashListResponse.getStatusCode(), HttpStatus.SC_OK,
+                "Failed to get trash resources");
+
+        String trashPath = trashListResponse.getBody().getEmbedded().getItems().stream()
+                .filter(item -> newFileName.equals(item.getName()))
+                .map(ResourceResponse::getPath)
+                .findFirst()
+                .orElseThrow(() -> new AssertionError(String.format("File %s not found in trash", newFileName)));
+
+        AqualityServices.getLogger().info(String.format("File %s found in trash at path: %s", newFileName, trashPath));
+
+        AqualityServices.getLogger().info("12. Restore file from trash via API");
+        ApiResponse<String> restoreResponse = DiskApi.restoreFromTrash(trashPath);
+        Assert.assertTrue(
+                restoreResponse.getStatusCode() == HttpStatus.SC_CREATED ||
+                        restoreResponse.getStatusCode() == HttpStatus.SC_ACCEPTED,
+                String.format("Restore status code is not %d or %d", HttpStatus.SC_CREATED, HttpStatus.SC_ACCEPTED));
+
+        AqualityServices.getLogger().info("13. Without refreshing the page, make sure that the file is present on disk again");
+        Assert.assertTrue(diskPage.isFilePresent(newFileName),
+                String.format("File %s is not present on disk after restore", newFileName));
     }
 }
