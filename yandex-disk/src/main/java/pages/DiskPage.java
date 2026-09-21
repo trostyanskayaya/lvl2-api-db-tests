@@ -1,7 +1,6 @@
 package pages;
 
 import aquality.selenium.browser.AqualityServices;
-import aquality.selenium.elements.Attributes;
 import aquality.selenium.elements.interfaces.IButton;
 import aquality.selenium.elements.interfaces.ILabel;
 import aquality.selenium.forms.Form;
@@ -14,7 +13,6 @@ import utils.readers.TestDataReader;
 public class DiskPage extends Form {
     private final ILabel trashItem = getElementFactory().getLabel(By.id("/trash"), "Trash");
     private final String FILE_LOCATOR = "//*[@aria-label='%s']/ancestor::*[@role='row']";
-    private final String FILE_IMG_LOCATOR = "//img[contains(@src,'filename=%s')]";
     private final IButton sortButton = getElementFactory().getButton(
             By.xpath("//button[@aria-multiselectable='true']"), "Sort button");
     private final ILabel filesMenuItem = getElementFactory().getLabel(
