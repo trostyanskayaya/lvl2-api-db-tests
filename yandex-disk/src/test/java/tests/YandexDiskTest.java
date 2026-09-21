@@ -52,7 +52,6 @@ public class YandexDiskTest extends TestBase {
         String fileName = RandomUtil.generateFileName(TestDataReader.getTestData().getTxtExtension());
         String fileContent = RandomUtil.generateText();
         AqualityServices.getLogger().info(String.format("3. Upload text file via API. File name: %s, content: %s", fileName, fileContent));
-
         ApiResponse<UploadLinkResponse> uploadLinkResponse = DiskApi.getUploadLink(String.format("/%s", fileName), false);
         Assert.assertEquals(uploadLinkResponse.getStatusCode(), HttpStatus.SC_OK, String.format("Get upload link status code is not %d", HttpStatus.SC_OK));
 
@@ -70,6 +69,7 @@ public class YandexDiskTest extends TestBase {
         String mainTab = AqualityServices.getBrowser().tabs().getCurrentTabHandle();
         diskPage.openFile(fileName);
         AqualityServices.getBrowser().tabs().switchToLastTab();
+
         AqualityServices.getLogger().info("5. Make sure that the document’s contents match those in the sent file.");
         DocumentPage documentPage = new DocumentPage();
         String contentDocument = documentPage.getContent();
@@ -108,6 +108,7 @@ public class YandexDiskTest extends TestBase {
                 String.format("Image upload status code is not %d", HttpStatus.SC_CREATED));
 
         AqualityServices.getLogger().info("9. Open image and verify it matches uploaded");
+        AqualityServices.getBrowser().refresh();
         diskPage.openFile(newFileName);
         ImagePage imagePage = new ImagePage();
         softAssert = new SoftAssert();
@@ -153,5 +154,18 @@ public class YandexDiskTest extends TestBase {
         AqualityServices.getLogger().info("13. Without refreshing the page, make sure that the file is present on disk again");
         Assert.assertTrue(diskPage.isFilePresent(newFileName),
                 String.format("File %s is not present on disk after restore", newFileName));
+
+        AqualityServices.getLogger().info("14. Permanently delete image from trash via API");
+        ApiResponse<String> deleteResponse = DiskApi.deletePermanently(newFileName);
+        Assert.assertEquals(deleteResponse.getStatusCode(), HttpStatus.SC_NO_CONTENT,
+                String.format("Delete status code is not %d", HttpStatus.SC_NO_CONTENT));
+
+        AqualityServices.getLogger().info("15. Without refreshing the page, make sure that the image is not on the disk.");
+        diskPage.clickTrash();
+        diskPage.clickFiles();
+        diskPage.refreshFilesListSorted();
+
+        Assert.assertTrue(diskPage.isFileAbsent(newFileName),
+                String.format("File %s is present on disk after delete", newFileName));
     }
 }
