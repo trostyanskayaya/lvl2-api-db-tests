@@ -40,4 +40,11 @@ public class DiskApi {
         params.put(DiskApiParams.PATH.getValue(), trashPath);
         return new ApiResponse<>(ApiUtil.put(DiskEndpoints.TRASH_RESTORE.getPath(), params), String.class);
     }
+
+    public static ApiResponse<String> deletePermanently(String fileName) {
+        Map<String, Object> params = new HashMap<>();
+        params.put(DiskApiParams.PATH.getValue(), String.format("/%s", fileName));
+        params.put("permanently", true);
+        return new ApiResponse<>(ApiUtil.delete(DiskEndpoints.RESOURCES.getPath(), params), String.class);
+    }
 }

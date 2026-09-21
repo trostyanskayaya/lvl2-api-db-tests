@@ -30,4 +30,5 @@ public class ConfigReader {
     public static String getPassword() {
         return get("YANDEX_PASSWORD");
     }
+
 }
