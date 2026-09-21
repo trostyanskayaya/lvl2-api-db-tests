@@ -63,7 +63,7 @@ mvn test -DYANDEX_LOGIN=<логин> -DYANDEX_PASSWORD=<пароль> -DYANDEX_O
 mvn test -DYANDEX_LOGIN=<логин> -DYANDEX_PASSWORD=<пароль> -DYANDEX_OAUTH_TOKEN=<токен> -Dbrowser=firefox
 ```
 
-Или измени в `src/test/resources/settings.json`:
+Или изменить в `src/test/resources/settings.json`:
 ```json
 {
   "browserName": "firefox"
