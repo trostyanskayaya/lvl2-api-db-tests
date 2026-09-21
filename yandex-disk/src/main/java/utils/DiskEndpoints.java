@@ -4,8 +4,10 @@ import lombok.Getter;
 
 @Getter
 public enum DiskEndpoints {
-    MOVE("/v1/disk/virtual-disks/resources/move"),
-    UPLOAD("/v1/disk/resources/upload");
+    MOVE("/v1/disk/resources/move"),
+    UPLOAD("/v1/disk/resources/upload"),
+    TRASH_RESOURCES("/v1/disk/trash/resources"),
+    TRASH_RESTORE("/v1/disk/trash/resources/restore");
 
     private final String path;
 

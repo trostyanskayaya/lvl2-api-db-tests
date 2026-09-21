@@ -9,6 +9,19 @@ import java.util.Map;
 public class ApiUtil {
     private ApiUtil() {}
 
+    public static Response get(String endpoint) {
+        AqualityServices.getLogger().info(String.format("GET %s", endpoint));
+        Response response = RestAssured.given()
+                .when()
+                .get(endpoint)
+                .then()
+                .extract()
+                .response();
+        AqualityServices.getLogger().info(String.format("Response status: %d, content-type: %s, body: %s",
+                response.statusCode(), response.contentType(), response.body().asString()));
+        return response;
+    }
+
     public static Response get(String endpoint, Map<String, Object> params) {
         AqualityServices.getLogger().info(String.format("GET %s", endpoint));
         Response response = RestAssured.given()
@@ -68,6 +81,20 @@ public class ApiUtil {
         Response response = RestAssured.given()
                 .contentType(contentType)
                 .body(body)
+                .when()
+                .put(endpoint)
+                .then()
+                .extract()
+                .response();
+        AqualityServices.getLogger().info(String.format("Response status: %d, content-type: %s, body: %s",
+                response.statusCode(), response.contentType(), response.body().asString()));
+        return response;
+    }
+
+    public static Response put(String endpoint, Map<String, Object> params) {
+        AqualityServices.getLogger().info(String.format("PUT %s", endpoint));
+        Response response = RestAssured.given()
+                .queryParams(params)
                 .when()
                 .put(endpoint)
                 .then()
