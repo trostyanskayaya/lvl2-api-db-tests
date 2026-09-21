@@ -11,4 +11,5 @@ public class TestData {
     private String txtExtension;
     private String jpgExtension;
     private String testImageName;
+    private int steps;
 }
