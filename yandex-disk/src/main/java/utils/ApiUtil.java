@@ -36,38 +36,12 @@ public class ApiUtil {
         return response;
     }
 
-    public static Response post(String endpoint) {
-        AqualityServices.getLogger().info(String.format("POST %s", endpoint));
-        Response response = RestAssured.given()
-                .when()
-                .post(endpoint)
-                .then()
-                .extract()
-                .response();
-        AqualityServices.getLogger().info(String.format("Response status: %d, content-type: %s, body: %s",
-                response.statusCode(), response.contentType(), response.body().asString()));
-        return response;
-    }
-
     public static Response post(String endpoint, Map<String, Object> params) {
         AqualityServices.getLogger().info(String.format("POST %s", endpoint));
         Response response = RestAssured.given()
                 .queryParams(params)
                 .when()
                 .post(endpoint)
-                .then()
-                .extract()
-                .response();
-        AqualityServices.getLogger().info(String.format("Response status: %d, content-type: %s, body: %s",
-                response.statusCode(), response.contentType(), response.body().asString()));
-        return response;
-    }
-
-    public static Response delete(String endpoint) {
-        AqualityServices.getLogger().info(String.format("DELETE %s", endpoint));
-        Response response = RestAssured.given()
-                .when()
-                .delete(endpoint)
                 .then()
                 .extract()
                 .response();
