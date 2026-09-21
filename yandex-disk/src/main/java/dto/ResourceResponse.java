@@ -11,7 +11,6 @@ import java.util.List;
 public class ResourceResponse {
     private String name;
     private String path;
-    private String type;
 
     @JsonProperty("_embedded")
     private Embedded embedded;

@@ -11,7 +11,7 @@ import utils.readers.ConfigReader;
 
 import java.lang.reflect.Method;
 
-public class TestBase {
+public abstract class TestBase {
     @BeforeMethod(alwaysRun = true)
     public void setUp(Method method) {
         ThreadContext.put("testName", method.getName());

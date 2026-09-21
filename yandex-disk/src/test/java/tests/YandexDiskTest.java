@@ -34,6 +34,11 @@ public class YandexDiskTest extends TestBase {
         loginPage.enterLogin(ConfigReader.getLogin());
         loginPage.clickNext();
 
+        PushCodePage pushCodePage = new PushCodePage();
+        if (pushCodePage.state().waitForDisplayed()) {
+            pushCodePage.clickLoginWithPassword();
+        }
+
         PasswordPage passwordPage = new PasswordPage();
         Assert.assertTrue(passwordPage.state().waitForDisplayed(),
                 String.format("%s is not opened", passwordPage.getName()));
