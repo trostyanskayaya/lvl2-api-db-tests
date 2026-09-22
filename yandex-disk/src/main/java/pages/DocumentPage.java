@@ -1,10 +1,9 @@
 package pages;
 
-import aquality.selenium.browser.AqualityServices;
 import aquality.selenium.elements.interfaces.ILabel;
 import aquality.selenium.forms.Form;
 import org.openqa.selenium.By;
-import utils.JsUtil;
+import org.openqa.selenium.SearchContext;
 
 public class DocumentPage extends Form {
     private final ILabel shadow = getElementFactory().getLabel(By.cssSelector(".__page-1"), "Document");
@@ -15,8 +14,7 @@ public class DocumentPage extends Form {
 
     public String getContent() {
         shadow.state().waitForDisplayed();
-        AqualityServices.getConditionalWait().waitFor(() ->
-                JsUtil.executeScript("getDocumentContent.js") != null);
-        return (String) JsUtil.executeScript("getDocumentContent.js");
+        SearchContext shadowRoot = shadow.getElement().getShadowRoot();
+        return shadowRoot.findElement(By.cssSelector("p")).getText();
     }
 }
