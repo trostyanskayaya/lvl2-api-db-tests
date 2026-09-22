@@ -7,6 +7,7 @@ import io.restassured.http.ContentType;
 import org.apache.logging.log4j.ThreadContext;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import utils.enums.HttpHeader;
 import utils.readers.ConfigReader;
 
 import java.lang.reflect.Method;
@@ -17,7 +18,8 @@ public abstract class TestBase {
         ThreadContext.put("testName", method.getName());
         RestAssured.requestSpecification = new RequestSpecBuilder()
                 .setBaseUri(ConfigReader.getApiBaseUrl())
-                .addHeader("Authorization", String.format("OAuth %s", ConfigReader.getOauthToken()))
+                .addHeader(HttpHeader.AUTHORIZATION.getHeaderName(),
+                        HttpHeader.AUTHORIZATION.formatValue(ConfigReader.getOauthToken()))
                 .setContentType(ContentType.JSON)
                 .build();
         AqualityServices.getBrowser().goTo(ConfigReader.getBaseUrl());
