@@ -12,6 +12,9 @@ import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import pages.*;
 import utils.*;
+import utils.enums.ContentTypes;
+import utils.enums.Expansion;
+import utils.enums.ResourceDir;
 import utils.readers.ConfigReader;
 import utils.readers.TestDataReader;
 
@@ -54,7 +57,7 @@ public class YandexDiskTest extends TestBase {
         Assert.assertTrue(diskPage.state().waitForDisplayed(),
                 String.format("%s is not opened", diskPage.getName()));
 
-        String fileName = RandomUtil.generateFileName(TestDataReader.getTestData().getTxtExtension());
+        String fileName = RandomUtil.generateFileName(Expansion.TXT.getExeption());
         String fileContent = RandomUtil.generateText();
         AqualityServices.getLogger().info(String.format("3. Upload text file via API. File name: %s, content: %s", fileName, fileContent));
         ApiResponse<UploadLinkResponse> uploadLinkResponse = DiskApi.getUploadLink(String.format("/%s", fileName), false);
@@ -84,8 +87,7 @@ public class YandexDiskTest extends TestBase {
         AqualityServices.getBrowser().tabs().switchToTab(mainTab);
 
         AqualityServices.getLogger().info("6. Change file extension to jpg via API");
-        String newFileName = fileName.replace(TestDataReader.getTestData().getTxtExtension(),
-                TestDataReader.getTestData().getJpgExtension());
+        String newFileName = fileName.replace(Expansion.TXT.getExeption(), Expansion.JPG.getExeption());
         ApiResponse<String> moveResponse = DiskApi.moveResponse(String.format("%s", fileName),
                 String.format("%s", newFileName));
         Assert.assertEquals(moveResponse.getStatusCode(), HttpStatus.SC_CREATED,
@@ -101,7 +103,7 @@ public class YandexDiskTest extends TestBase {
 
         AqualityServices.getLogger().info("8. Upload image with the same name via API");
         byte[] image = FileUtil.readFileAsBytes(String.format("%s%s%s", ResourceDir.IMAGES.getPath(),
-                TestDataReader.getTestData().getTestImageName(), TestDataReader.getTestData().getJpgExtension()));
+                TestDataReader.getTestData().getTestImageName(), Expansion.JPG.getExeption()));
         ApiResponse<UploadLinkResponse> imageUploadLinkResponse =
                 DiskApi.getUploadLink(String.format("/%s", newFileName), true);
         Assert.assertEquals(imageUploadLinkResponse.getStatusCode(),
@@ -122,7 +124,7 @@ public class YandexDiskTest extends TestBase {
         softAssert.assertTrue(imagePage.getImageSrc().contains(newFileName),
                 String.format("Image src does not contain file name %s", newFileName));
         softAssert.assertAll();
-        imagePage.close();
+        imagePage.clickCloseButton();
         Assert.assertTrue(imagePage.state().waitForNotDisplayed(), String.format("%S is not closed", imagePage.getName()));
 
         AqualityServices.getLogger().info("10. Drag image to trash");
