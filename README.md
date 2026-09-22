@@ -20,7 +20,7 @@
 - `main/java/pages` - DiskMainPage, DiskPage, DocumentPage, ImagePage, LoginPage, PasswordPage, PushCodePage, WebauthnPage
 - `main/java/utils/readers` - ConfigReader, TestDataReader
 - `main/java/utils` - ApiResponse, ApiUtil, Attribute, ContentTypes, DiskApiParams, DiskEndpoints, FileUtil, JsUtil, RandomUtil, ResourceDir
-- `main/resources/js` - getDocumentContent.js, scrollToCenter.js
+- `main/resources/js` - scrollToElementCenter.js
 - `test/java/base` - TestBase
 - `test/java/tests` - YandexDiskTest
 - `test/resources` - settings.json, testdata.json, log4j2-test.xml
