@@ -8,8 +8,5 @@ import lombok.Getter;
 public class TestData {
     private int fileNameLength;
     private int textLength;
-    private String txtExtension;
-    private String jpgExtension;
     private String testImageName;
-    private int steps;
 }

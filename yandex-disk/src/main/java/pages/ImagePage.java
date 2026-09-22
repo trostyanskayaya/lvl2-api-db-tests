@@ -4,7 +4,7 @@ import aquality.selenium.elements.interfaces.IButton;
 import aquality.selenium.elements.interfaces.ILabel;
 import aquality.selenium.forms.Form;
 import org.openqa.selenium.By;
-import utils.Attribute;
+import utils.enums.Attribute;
 
 public class ImagePage extends Form {
     private final ILabel image = getElementFactory().getLabel(
@@ -20,7 +20,7 @@ public class ImagePage extends Form {
         return image.getAttribute(Attribute.SRC.getValue());
     }
 
-    public void close() {
+    public void clickCloseButton() {
         closeBtn.click();
     }
 }

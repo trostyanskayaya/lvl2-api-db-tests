@@ -1,8 +1,5 @@
 {
   "fileNameLength": 8,
   "textLength": 50,
-  "txtExtension": ".txt",
-  "jpgExtension": ".jpg",
-  "testImageName": "test-image",
-  "steps": 10
+  "testImageName": "test-image"
 }

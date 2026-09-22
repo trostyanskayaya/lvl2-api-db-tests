@@ -8,7 +8,7 @@ import org.openqa.selenium.By;
 public class LoginPage extends Form {
     private final ITextBox loginField = getElementFactory().getTextBox(By.xpath(
             "//input[@autocomplete='username']"),
-            "login");
+            "Login");
     private final IButton nextBtn = getElementFactory().getButton(By.xpath(
             "//button[@data-testid='add-user-next']"),
             "Next");

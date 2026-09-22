@@ -4,8 +4,8 @@ import dto.ResourceResponse;
 import dto.UploadLinkResponse;
 import utils.ApiResponse;
 import utils.ApiUtil;
-import utils.DiskApiParams;
-import utils.DiskEndpoints;
+import utils.enums.DiskApiParams;
+import utils.enums.DiskEndpoints;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -12,7 +12,7 @@ public class FileUtil {
                 throw new RuntimeException(String.format("File not found: %s", fileName));
             }
             return is.readAllBytes();
-        } catch (IOException e) {
+        } catch (IOException ioException) {
             throw new RuntimeException(String.format("Failed to read file: %s", fileName));
         }
     }
