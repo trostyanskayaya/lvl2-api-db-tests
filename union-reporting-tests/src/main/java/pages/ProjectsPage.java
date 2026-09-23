@@ -1,0 +1,19 @@
+package pages;
+
+import aquality.selenium.elements.interfaces.ILabel;
+import aquality.selenium.forms.Form;
+import org.openqa.selenium.By;
+import utils.StringUtil;
+
+public class ProjectsPage extends Form {
+    private final ILabel footer = getElementFactory().getLabel(
+            By.xpath("//footer//span"), "Footer version");
+
+    public ProjectsPage() {
+        super(By.xpath("//button[@data-target='#addProject']"), "Projects Page");
+    }
+
+    public int getFooterVersion() {
+        return StringUtil.extractNumber(footer.getText());
+    }
+}
