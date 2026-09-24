@@ -1,6 +1,7 @@
 package pages;
 
 import aquality.selenium.browser.AqualityServices;
+import aquality.selenium.elements.interfaces.ILink;
 import aquality.selenium.forms.Form;
 import dto.TestInfo;
 import org.openqa.selenium.By;
@@ -11,8 +12,13 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class AllTestsPage extends Form {
-    public AllTestsPage() {
-        super(By.id("addTest"), "All Tests Page");
+    private final ILink home = getElementFactory()
+            .getLink(By.xpath("//a[@href='/web/projects']"), "Home");
+
+
+    public AllTestsPage(int projectId, String projectName) {
+        super(By.xpath("//a[contains(@href, 'projectId=" + projectId + "')]"),
+                "All Tests Page (ID: " + projectId + ", Name: " + projectName + ")");
     }
 
     private String getColumnValue(WebElement row,TableHeader header) {
@@ -38,5 +44,9 @@ public class AllTestsPage extends Form {
                 getColumnValue(row, TableHeader.LATEST_TEST_END_TIME),
                 getColumnValue(row, TableHeader.LATEST_TEST_DURATION)
         )).collect(Collectors.toList());
+    }
+
+    public void clickHomeLink() {
+        home.click();
     }
 }
