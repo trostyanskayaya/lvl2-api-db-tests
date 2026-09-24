@@ -14,6 +14,10 @@ import java.util.stream.Collectors;
 public class AllTestsPage extends Form {
     private final ILink home = getElementFactory()
             .getLink(By.xpath("//a[@href='/web/projects']"), "Home");
+    private final ILink allRunningTests = getElementFactory()
+            .getLink(By.xpath("//li[@role='presentation']//a[contains(@href,'allTests')]"), "All running tests");
+    private final ILink sessionList = getElementFactory()
+            .getLink(By.xpath("//li[@role='presentation']//a[contains(@href,'sessions')]"), "Session List");
 
 
     public AllTestsPage(int projectId, String projectName) {
@@ -21,9 +25,19 @@ public class AllTestsPage extends Form {
                 "All Tests Page (ID: " + projectId + ", Name: " + projectName + ")");
     }
 
-    private String getColumnValue(WebElement row,TableHeader header) {
+    public void clickAllRunningTestsTab() {
+        allRunningTests.click();
+    }
+
+    public void clickSessionList() {
+        sessionList.click();
+    }
+
+    private String getColumnValue(WebElement row, TableHeader header) {
         int columnIndex = AqualityServices.getBrowser().getDriver()
-                .findElements(By.xpath(String.format("//th[text()='%s']/preceding-sibling::th", header.getValue())))
+                .findElements(By.xpath(String.format(
+                        "//table[@class='table']//th[contains(text(),'%s')]/preceding-sibling::th",
+                        header.getValue())))
                 .size() + 1;
         return row.findElement(By.xpath(String.format(".//td[%d]", columnIndex))).getText();
     }
