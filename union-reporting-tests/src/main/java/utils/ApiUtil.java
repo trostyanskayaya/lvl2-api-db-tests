@@ -2,6 +2,7 @@ package utils;
 
 import aquality.selenium.browser.AqualityServices;
 import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
 import java.util.Map;
@@ -12,6 +13,7 @@ public class ApiUtil {
     public static Response post(String endpoint, Map<String, Object> params) {
         AqualityServices.getLogger().info(String.format("POST %s", endpoint));
         Response response = RestAssured.given()
+                .accept(ContentType.JSON)
                 .formParams(params)
                 .when()
                 .post(endpoint)

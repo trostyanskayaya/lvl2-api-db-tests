@@ -13,10 +13,4 @@ public class ConfigReader {
     public static String getApiBaseUrl() {
         return settings.getValue("/apiBaseUrl").toString();
     }
-
-    private static String get(String key) {
-        String property = System.getProperty(key);
-        return property != null ? property : System.getenv(key);
-    }
-
 }
