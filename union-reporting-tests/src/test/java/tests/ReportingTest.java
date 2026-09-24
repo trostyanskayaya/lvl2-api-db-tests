@@ -9,6 +9,8 @@ import dto.TestInfoApi;
 import org.apache.http.HttpStatus;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
+import pages.AddProjectPage;
 import pages.AllTestsPage;
 import pages.ProjectsPage;
 import utils.ApiResponse;
@@ -21,6 +23,7 @@ import java.util.List;
 
 public class ReportingTest extends TestBase {
     private static final String TOKEN_COOKIE = "token";
+    SoftAssert softAssert;
 
     @Test
     public void getToken() {
@@ -35,6 +38,8 @@ public class ReportingTest extends TestBase {
         AqualityServices.getBrowser().refresh();
 
         ProjectsPage projectsPage = new ProjectsPage();
+        Assert.assertTrue(projectsPage.state().waitForDisplayed(),
+                String.format("%s is not opened", projectsPage.getName()));
         Assert.assertEquals(projectsPage.getFooterVersion(),
                 TestDataReader.getTestData().getVariant(),
                 "Footer version should match variant");
@@ -42,12 +47,16 @@ public class ReportingTest extends TestBase {
         AqualityServices.getLogger().info("3. Go to the project page. Get the list of tests via API.");
         int projectId = projectsPage.getProjectId(TestDataReader.getTestData().getProjectName());
         projectsPage.clickProject(TestDataReader.getTestData().getProjectName());
+
+        AllTestsPage allTestsPage = new AllTestsPage(projectId, TestDataReader.getTestData().getProjectName());
+        Assert.assertTrue(allTestsPage.state().waitForDisplayed(),
+                String.format("%s is not opened", allTestsPage.getName()));
+
         ApiResponse<String> testsResponse = ReportingApi.getTestsJson(projectId);
         Assert.assertEquals(testsResponse.getStatusCode(), HttpStatus.SC_OK,
                 String.format("Status code should be %d", HttpStatus.SC_OK));
 
         List<TestInfoApi> apiTests = JsonParser.parseList(testsResponse.getBody(), new TypeReference<>() {});
-        AllTestsPage allTestsPage = new AllTestsPage();
         List<TestInfo> uiTests = allTestsPage.getTests();
         AqualityServices.getLogger().info("UI tests count: " + uiTests.size());
         AqualityServices.getLogger().info("API tests count: " + apiTests.size());
@@ -71,5 +80,51 @@ public class ReportingTest extends TestBase {
             Assert.assertTrue(found,
                     String.format("Test '%s' from UI not found in API response", uiTest.getName()));
         });
+
+        AqualityServices.getLogger().info("4.1. Return to the project page");
+        allTestsPage.clickHomeLink();
+        Assert.assertTrue(projectsPage.state().waitForDisplayed(),
+                String.format("%s is not opened", projectsPage.getName()));
+
+        AqualityServices.getLogger().info("4.2. Click on +Add");
+        String homeTab = AqualityServices.getBrowser().tabs().getCurrentTabHandle();
+        projectsPage.clickAddButton();
+        AqualityServices.getBrowser().tabs().switchToLastTab();
+
+        AqualityServices.getLogger().info("4.3. In a new tab, enter the project name and save.");
+        AddProjectPage addProjectPage = new AddProjectPage();
+        Assert.assertTrue(addProjectPage.state().waitForDisplayed(),
+                String.format("%s is not opened", addProjectPage.getName()));
+        String projectName = TestDataReader.getTestData().getMyTestName() + "_" + System.currentTimeMillis();
+        addProjectPage.enterProjectName(projectName);
+        addProjectPage.clickSaveProject();
+        String assertSuccess = addProjectPage.getAssertSuccess();
+        Assert.assertTrue(assertSuccess.contains(projectName),
+                String.format("Success message should contain the project name: %s", projectName));
+
+        AqualityServices.getLogger().info("4.4. Close the tab");
+        AqualityServices.getBrowser().tabs().closeTab();
+        softAssert = new SoftAssert();
+        softAssert.assertTrue(addProjectPage.state().waitForNotDisplayed(),
+                String.format("%s is opened", addProjectPage.getName()));
+        AqualityServices.getBrowser().tabs().switchToTab(homeTab);
+        softAssert.assertTrue(projectsPage.state().waitForDisplayed(),
+                String.format("%s is not opened", projectsPage.getName()));
+        softAssert.assertAll();
+
+        AqualityServices.getLogger().info("4.5. Refresh the page");
+        AqualityServices.getBrowser().refresh();
+        Assert.assertTrue(projectsPage.getProjectLink(projectName).state().waitForDisplayed(),
+                String.format("Project '%s' should be displayed in the list after refresh", projectName));
+
+        AqualityServices.getLogger().info("5.1. Go to the page of the created project.");
+        int newProjectId = projectsPage.getProjectId(projectName);
+        projectsPage.clickProject(projectName);
+        AllTestsPage newProjectTests = new AllTestsPage(newProjectId, projectName);
+        Assert.assertTrue(newProjectTests.state().waitForDisplayed(),
+                String.format("%s is not opened", newProjectTests.getName()));
+
+        AqualityServices.getLogger().info("5.2. Add a test via API.");
+
     }
 }
