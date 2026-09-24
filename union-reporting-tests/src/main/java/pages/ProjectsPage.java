@@ -1,5 +1,6 @@
 package pages;
 
+import aquality.selenium.elements.interfaces.IButton;
 import aquality.selenium.elements.interfaces.ILabel;
 import aquality.selenium.elements.interfaces.ILink;
 import aquality.selenium.forms.Form;
@@ -10,16 +11,18 @@ import utils.enums.Attributes;
 public class ProjectsPage extends Form {
     private final ILabel footer = getElementFactory().getLabel(
             By.xpath("//footer//span"), "Footer version");
+    private final IButton addBtn = getElementFactory().getButton(
+            By.linkText("+Add"), "Add");
 
     public ProjectsPage() {
-        super(By.xpath("//button[@data-target='#addProject']"), "Projects Page");
+        super(By.xpath("//*[contains(., 'Available projects')]"), "Projects Page");
     }
 
     public int getFooterVersion() {
         return StringUtil.extractNumber(footer.getText());
     }
 
-    private ILink getProjectLink(String projectName) {
+    public ILink getProjectLink(String projectName) {
         return getElementFactory().getLink(
                 By.xpath(String.format("//a[text()='%s']", projectName)), projectName);
     }
@@ -31,5 +34,9 @@ public class ProjectsPage extends Form {
 
     public void clickProject(String projectName) {
         getProjectLink(projectName).click();
+    }
+
+    public void clickAddButton(){
+        addBtn.click();
     }
 }
