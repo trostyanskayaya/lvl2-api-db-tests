@@ -10,10 +10,19 @@ import utils.readers.ConfigReader;
 import utils.readers.CredentialsReader;
 
 import java.lang.reflect.Method;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 
 public abstract class TestBase {
+    protected static final String SID = String.valueOf(System.currentTimeMillis());
+    protected static final LocalDateTime START_TIME = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
+    protected String testName;
+    protected String methodName;
+
     @BeforeMethod(alwaysRun = true)
     public void setUp(Method method){
+        testName = method.getDeclaringClass().getName();
+        methodName = method.getName();
         ThreadContext.put("testName", method.getName());
         RestAssured.requestSpecification = new RequestSpecBuilder()
                 .setBaseUri(ConfigReader.getApiBaseUrl())
