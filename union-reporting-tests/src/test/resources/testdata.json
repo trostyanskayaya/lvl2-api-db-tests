@@ -3,7 +3,5 @@
   "projectName": "Nexage",
   "testsSortedBy": "start time",
   "myProjectName": "test1",
-  "myTestName": "MyTest",
-  "methodName": "myTestMethod",
-  "env": "localhost"
+  "myTestName": "MyTest"
 }

@@ -10,7 +10,5 @@ public class TestData {
     private String projectName;
     private String testsSortedBy;
     private String myTestName;
-    private String methodName;
-    private String env;
     private String myProjectName;
 }
