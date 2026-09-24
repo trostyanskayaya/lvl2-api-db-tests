@@ -8,7 +8,9 @@ import lombok.Getter;
 public class TestData {
     private int variant;
     private String projectName;
-    private String testName;
+    private String testsSortedBy;
+    private String myTestName;
     private String methodName;
     private String env;
+    private String myProjectName;
 }

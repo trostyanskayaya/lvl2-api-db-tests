@@ -1,7 +1,9 @@
 {
   "variant": 2,
-  "projectName": "test1",
-  "testName": "MyTest",
+  "projectName": "Nexage",
+  "testsSortedBy": "start time",
+  "myProjectName": "test1",
+  "myTestName": "MyTest",
   "methodName": "myTestMethod",
   "env": "localhost"
 }
