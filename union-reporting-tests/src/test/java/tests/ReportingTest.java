@@ -125,6 +125,36 @@ public class ReportingTest extends TestBase {
                 String.format("%s is not opened", newProjectTests.getName()));
 
         AqualityServices.getLogger().info("5.2. Add a test via API.");
+        String env;
+        try {
+            env = java.net.InetAddress.getLocalHost().getHostName();
+        } catch (java.net.UnknownHostException unknownHostException) {
+            env = "unknown";
+        }
+        ApiResponse<String> putResponse = ReportingApi.putTest(SID, projectName, testName, methodName, env, START_TIME);
+        Assert.assertEquals(putResponse.getStatusCode(), HttpStatus.SC_OK,
+                String.format("Status code should be %d", HttpStatus.SC_OK));
+        String testId = putResponse.getBody();
 
+        ApiResponse<String> logResponse = ReportingApi.putLog(testId,
+                AqualityServices.getLogger().toString(), false);
+        Assert.assertEquals(logResponse.getStatusCode(), HttpStatus.SC_OK,
+                String.format("Status code should be %d", HttpStatus.SC_OK));
+
+        byte[] screenshot = AqualityServices.getBrowser().getScreenshot();
+        String screenshotBase64 = java.util.Base64.getEncoder().encodeToString(screenshot);
+        ApiResponse<String> attachResponse =
+                ReportingApi.putAttachment(testId, screenshotBase64, "image/png");
+        Assert.assertEquals(attachResponse.getStatusCode(), HttpStatus.SC_OK,
+                String.format("Status code should be %d", HttpStatus.SC_OK));
+
+        newProjectTests.clickSessionList();
+        newProjectTests.clickAllRunningTestsTab();
+        List<TestInfo> newUiTests = newProjectTests.getTests();
+        boolean found = newUiTests.stream().anyMatch(uiTest ->
+                uiTest.getName().equals(testName)
+                && uiTest.getMethod().equals(methodName)
+                && uiTest.getStartTime().equals(START_TIME));
+        Assert.assertTrue(found, String.format("Test '%s' with method '%s' not found in UI", testName, methodName));
     }
 }
