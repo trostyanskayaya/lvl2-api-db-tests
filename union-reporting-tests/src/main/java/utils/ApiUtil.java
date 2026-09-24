@@ -24,4 +24,21 @@ public class ApiUtil {
                 response.statusCode(), response.contentType(), response.body().asString()));
         return response;
     }
+
+    public static Response postBodyWithParams(String endpoint, Map<String, Object> queryParams, Map<String, Object> body) {
+        AqualityServices.getLogger().info(String.format("POST %s", endpoint));
+        Response response = RestAssured.given()
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .queryParams(queryParams)
+                .body(body)
+                .when()
+                .post(endpoint)
+                .then()
+                .extract()
+                .response();
+        AqualityServices.getLogger().info(String.format("Response status: %d, content-type: %s, body: %s",
+                response.statusCode(), response.contentType(), response.body().asString()));
+        return response;
+    }
 }

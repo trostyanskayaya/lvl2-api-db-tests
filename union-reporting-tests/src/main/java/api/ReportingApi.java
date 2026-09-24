@@ -5,6 +5,8 @@ import utils.ApiUtil;
 import utils.enums.ReportingApiParams;
 import utils.enums.ReportingEndpoints;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -27,5 +29,36 @@ public class ReportingApi {
         Map<String, Object> params = new HashMap<>();
         params.put(ReportingApiParams.PROJECT_ID.getValue(), projectId);
         return new ApiResponse<>(ApiUtil.post(ReportingEndpoints.GET_TESTS_XML.getPath(), params), String.class);
+    }
+
+    public static ApiResponse<String> putTest(String sid, String projectName, String testName, String methodName, String env, LocalDateTime START_TIME) {
+        Map<String, Object> params = new HashMap<>();
+        params.put(ReportingApiParams.SID.getValue(), sid);
+        params.put(ReportingApiParams.PROJECT_NAME.getValue(), projectName);
+        params.put(ReportingApiParams.TEST_NAME.getValue(), testName);
+        params.put(ReportingApiParams.METHOD_NAME.getValue(), methodName);
+        params.put(ReportingApiParams.ENV.getValue(), env);
+        params.put(ReportingApiParams.START_TIME.getValue(),
+                START_TIME.format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss")));
+        return new ApiResponse<>(ApiUtil.post(ReportingEndpoints.PUT_TEST.getPath(), params), String.class);
+    }
+
+    public static ApiResponse<String> putLog(String testId, String content, boolean isException) {
+        Map<String, Object> params = new HashMap<>();
+        params.put(ReportingApiParams.TEST_ID.getValue(), testId);
+        params.put(ReportingApiParams.CONTENT.getValue(), content);
+        params.put(ReportingApiParams.IS_EXCEPTION.getValue(), isException);
+        return new ApiResponse<>(ApiUtil.post(ReportingEndpoints.PUT_LOG.getPath(), params), String.class);
+    }
+
+    public static ApiResponse<String> putAttachment(String testId, String content, String contentType) {
+        Map<String, Object> queryParams = new HashMap<>();
+        queryParams.put(ReportingApiParams.TEST_ID.getValue(), testId);
+
+        Map<String, Object> body = new HashMap<>();
+        body.put(ReportingApiParams.CONTENT.getValue(), content);
+        body.put(ReportingApiParams.CONTENT_TYPE.getValue(), contentType);
+        return new ApiResponse<>(ApiUtil.postBodyWithParams(
+                ReportingEndpoints.PUT_ATTACHMENT.getPath(), queryParams, body), String.class);
     }
 }
