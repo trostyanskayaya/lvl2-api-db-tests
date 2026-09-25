@@ -2,7 +2,6 @@ package dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import utils.DateTimeFormats;
@@ -12,10 +11,8 @@ import java.util.Objects;
 
 @Getter
 @JsonIgnoreProperties(ignoreUnknown = true)
-@AllArgsConstructor
 @NoArgsConstructor
 public class TestInfoApi {
-
     private String name;
     private String method;
     private String status;
@@ -30,9 +27,9 @@ public class TestInfoApi {
     private LocalTime duration;
 
     public boolean matches(TestInfo uiTest) {
-        return name.equalsIgnoreCase(uiTest.getName())
-                && method.equalsIgnoreCase(uiTest.getMethod())
-                && status.equalsIgnoreCase(uiTest.getStatus())
+        return Objects.equals(name, uiTest.getName())
+                && Objects.equals(method, uiTest.getMethod())
+                && status != null && status.equalsIgnoreCase(uiTest.getStatus())
                 && Objects.equals(startTime, uiTest.getStartTime())
                 && Objects.equals(endTime, uiTest.getEndTime())
                 && Objects.equals(duration, uiTest.getDuration());

@@ -16,6 +16,7 @@ import java.time.temporal.ChronoUnit;
 public abstract class TestBase {
     protected static final String SID = String.valueOf(System.currentTimeMillis());
     protected LocalDateTime startTime;
+    protected LocalDateTime expectedStartTime;
     protected static final String ENV;
     static {
         String hostname;
@@ -32,7 +33,9 @@ public abstract class TestBase {
 
     @BeforeMethod(alwaysRun = true)
     public void setUp(Method method){
+
         startTime = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
+        expectedStartTime = startTime.withHour(startTime.getHour() % 12);
         testName = method.getDeclaringClass().getName();
         methodName = method.getName();
         ThreadContext.put("testName", method.getName());

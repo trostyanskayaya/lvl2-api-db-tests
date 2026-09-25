@@ -7,7 +7,7 @@ import java.time.temporal.ChronoField;
 public class DateTimeFormats {
     private DateTimeFormats() {}
 
-    public static final String SERVER_INPUT_PATTERN = "yyyy/MM/dd HH:mm:ss";
+    public static final String SERVER_INPUT_PATTERN = "yyyy/MM/dd hh:mm:ss";
     public static final String DISPLAY_DATE_TIME_PATTERN = "yyyy-MM-dd HH:mm:ss";
     public static final String DISPLAY_DATE_TIME_WITH_FRACTION_PATTERN = "yyyy-MM-dd HH:mm:ss.S";
     public static final String DISPLAY_TIME_PATTERN = "HH:mm:ss.SSS";

@@ -156,13 +156,13 @@ public class ReportingTest extends TestBase {
         boolean found = newUiTests.stream().anyMatch(uiTest ->
                 uiTest.getName().equals(testName)
                 && uiTest.getMethod().equals(methodName)
-                && uiTest.getStartTime().equals(startTime));
+                && uiTest.getStartTime().equals(expectedStartTime));
         Assert.assertTrue(found, String.format("Test '%s' with method '%s' not found in UI", testName, methodName));
 
         TestInfo displayedTest = newUiTests.stream()
                 .filter(uiTest -> uiTest.getName().equals(testName)
                         && uiTest.getMethod().equals(methodName)
-                        && uiTest.getStartTime().equals(startTime))
+                        && uiTest.getStartTime().equals(expectedStartTime))
                 .findFirst()
                 .orElseThrow();
 
