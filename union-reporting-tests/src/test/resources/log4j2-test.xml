@@ -2,10 +2,10 @@
 <Configuration status="WARN">
     <Appenders>
         <Console name="Console" target="SYSTEM_OUT">
-            <PatternLayout pattern="%d{HH:mm:ss} %-5level - %msg%n"/>
+            <PatternLayout pattern="%d{HH:mm:ss} %-5level - %replace{%msg}{//[^/@\s]+@}{//***@}%n"/>
         </Console>
         <File name="File" fileName="logs/test-run.log" append="false" createOnDemand="true">
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level - %msg%n"/>
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level - %replace{%msg}{//[^/@\s]+@}{//***@}%n"/>
         </File>
         <Routing name="PerTest">
             <Routes pattern="$${ctx:testName}">
@@ -14,7 +14,7 @@
                           fileName="logs/${ctx:testName}.log"
                           append="false"
                           createOnDemand="true">
-                        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level - %msg%n"/>
+                        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level - %replace{%msg}{//[^/@\s]+@}{//***@}%n"/>
                     </File>
                 </Route>
                 <Route key="$${ctx:testName}">
@@ -22,7 +22,7 @@
                           fileName="logs/default.log"
                           append="false"
                           createOnDemand="true">
-                        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level - %msg%n"/>
+                        <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5level - %replace{%msg}{//[^/@\s]+@}{//***@}%n"/>
                     </File>
                 </Route>
             </Routes>

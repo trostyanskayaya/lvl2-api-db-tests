@@ -4,6 +4,7 @@ import aquality.selenium.browser.AqualityServices;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
+import utils.enums.ReportingEndpoints;
 
 import java.util.Map;
 
@@ -20,8 +21,7 @@ public class ApiUtil {
                 .then()
                 .extract()
                 .response();
-        AqualityServices.getLogger().info(String.format("Response status: %d, content-type: %s, body: %s",
-                response.statusCode(), response.contentType(), response.body().asString()));
+        logResponse(endpoint, response);
         return response;
     }
 
@@ -37,8 +37,18 @@ public class ApiUtil {
                 .then()
                 .extract()
                 .response();
-        AqualityServices.getLogger().info(String.format("Response status: %d, content-type: %s, body: %s",
-                response.statusCode(), response.contentType(), response.body().asString()));
+        logResponse(endpoint, response);
         return response;
+    }
+
+    private static void logResponse(String endpoint, Response response) {
+        AqualityServices.getLogger().info(String.format("Response status: %d, content-type: %s, body: %s",
+                response.statusCode(), response.contentType(), bodyForLog(endpoint, response)));
+    }
+
+    private static String bodyForLog(String endpoint, Response response) {
+        return ReportingEndpoints.GET_TOKEN.getPath().equals(endpoint)
+                ? "***"
+                : response.body().asString();
     }
 }
