@@ -6,7 +6,8 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum Attributes {
-    SEARCH("search");
+    SEARCH("search"),
+    SRC("src");
 
     private final String value;
 }
