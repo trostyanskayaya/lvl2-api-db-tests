@@ -15,18 +15,17 @@ import pages.AllTestsPage;
 import pages.ProjectsPage;
 import pages.TestInfoPage;
 import utils.ApiResponse;
+import utils.DateTimeFormats;
 import utils.JsonParser;
 import utils.readers.TestDataReader;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.List;
 
 public class ReportingTest extends TestBase {
     private static final String TOKEN_COOKIE = "token";
-    private static final String DATE_FORMATTER = "yyyy-MM-dd HH:mm:ss.S";
     SoftAssert softAssert;
 
     @Test
@@ -181,7 +180,7 @@ public class ReportingTest extends TestBase {
         softAssert.assertEquals(testInfoPage.getMethodName(), methodName, "Method name should match");
         softAssert.assertEquals(testInfoPage.getStatus(), displayedTest.getStatus(), "Status should match");
         softAssert.assertTrue(testInfoPage.getStartTime().contains(
-                        startTime.format(DateTimeFormatter.ofPattern(DATE_FORMATTER))),
+                        startTime.format(DateTimeFormats.DISPLAY_DATE_TIME)),
                 "Start time should match");
         softAssert.assertEquals(testInfoPage.getEndTime(), displayedTest.getEndTime(), "End time should match");
         softAssert.assertEquals(testInfoPage.getDuration(), displayedTest.getDuration(), "Duration should match");

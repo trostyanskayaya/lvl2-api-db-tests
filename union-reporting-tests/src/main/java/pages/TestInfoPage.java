@@ -2,6 +2,7 @@ package pages;
 
 import aquality.selenium.forms.Form;
 import org.openqa.selenium.By;
+import utils.DateTimeFormats;
 import utils.enums.Attributes;
 import utils.enums.TestInfoHeader;
 
@@ -62,13 +63,13 @@ public class TestInfoPage extends Form {
     public LocalDateTime getEndTime() {
         String text = getTimeFieldValue(TestInfoHeader.END_TIME);
         String value = text.replace(TestInfoHeader.END_TIME.getValue() + ":", "").trim();
-        return value.isEmpty() ? null : LocalDateTime.parse(value, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.S"));
+        return value.isEmpty() ? null : LocalDateTime.parse(value, DateTimeFormats.DISPLAY_DATE_TIME);
     }
 
     public LocalTime getDuration() {
         String text = getTimeFieldValue(TestInfoHeader.DURATION);
         String value = text.replace(TestInfoHeader.DURATION.getValue() + ":", "").trim();
-        return value.isEmpty() ? null : LocalTime.parse(value, DateTimeFormatter.ofPattern("HH:mm:ss.SSS"));
+        return value.isEmpty() ? null : LocalTime.parse(value, DateTimeFormats.DISPLAY_TIME);
     }
 
     public String getEnvironment() {

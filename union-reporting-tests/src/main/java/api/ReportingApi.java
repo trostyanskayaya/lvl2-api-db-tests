@@ -2,6 +2,7 @@ package api;
 
 import utils.ApiResponse;
 import utils.ApiUtil;
+import utils.DateTimeFormats;
 import utils.enums.ReportingApiParams;
 import utils.enums.ReportingEndpoints;
 
@@ -31,7 +32,7 @@ public class ReportingApi {
         return new ApiResponse<>(ApiUtil.post(ReportingEndpoints.GET_TESTS_XML.getPath(), params), String.class);
     }
 
-    public static ApiResponse<String> putTest(String sid, String projectName, String testName, String methodName, String env, LocalDateTime START_TIME) {
+    public static ApiResponse<String> putTest(String sid, String projectName, String testName, String methodName, String env, LocalDateTime startTime) {
         Map<String, Object> params = new HashMap<>();
         params.put(ReportingApiParams.SID.getValue(), sid);
         params.put(ReportingApiParams.PROJECT_NAME.getValue(), projectName);
@@ -39,7 +40,7 @@ public class ReportingApi {
         params.put(ReportingApiParams.METHOD_NAME.getValue(), methodName);
         params.put(ReportingApiParams.ENV.getValue(), env);
         params.put(ReportingApiParams.START_TIME.getValue(),
-                START_TIME.format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss")));
+                startTime.format(DateTimeFormats.SERVER_INPUT));
         return new ApiResponse<>(ApiUtil.post(ReportingEndpoints.PUT_TEST.getPath(), params), String.class);
     }
 

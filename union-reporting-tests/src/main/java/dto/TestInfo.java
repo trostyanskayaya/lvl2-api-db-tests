@@ -1,24 +1,12 @@
 package dto;
 
 import lombok.Getter;
-
+import utils.DateTimeFormats;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeFormatterBuilder;
-import java.time.temporal.ChronoField;
 
 @Getter
 public class TestInfo {
-    private static final DateTimeFormatter FLEXIBLE_DATE_FORMATTER = new DateTimeFormatterBuilder()
-            .appendPattern("yyyy-MM-dd HH:mm:ss")
-            .appendFraction(ChronoField.NANO_OF_SECOND, 0, 9, true)
-            .toFormatter();
-    private static final DateTimeFormatter FLEXIBLE_TIME_FORMATTER = new DateTimeFormatterBuilder()
-            .appendPattern("HH:mm:ss")
-            .appendFraction(ChronoField.NANO_OF_SECOND, 0, 9, true)
-            .toFormatter();
-
     private String name;
     private String method;
     private String status;
@@ -38,12 +26,11 @@ public class TestInfo {
 
     private static LocalDateTime parseDateTime(String value) {
         if (value == null || value.isBlank()) return null;
-        String normalized = value.replace('/', '-').trim();
-        return LocalDateTime.parse(value, FLEXIBLE_DATE_FORMATTER);
+        return LocalDateTime.parse(value.trim(), DateTimeFormats.DISPLAY_DATE_TIME);
     }
 
     private static LocalTime parseTime(String value) {
         if (value == null || value.isBlank()) return null;
-        return LocalTime.parse(value, FLEXIBLE_TIME_FORMATTER);
+        return LocalTime.parse(value.trim(), DateTimeFormats.DISPLAY_TIME);
     }
 }

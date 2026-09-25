@@ -2,14 +2,10 @@ package dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
-import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-
+import utils.DateTimeFormats;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Objects;
@@ -19,24 +15,18 @@ import java.util.Objects;
 @AllArgsConstructor
 @NoArgsConstructor
 public class TestInfoApi {
-    private static final String DATE_FORMATTER = "yyyy-MM-dd HH:mm:ss.S";
-    private static final String TIME_FORMATTER = "HH:mm:ss.SSS";
 
     private String name;
     private String method;
     private String status;
 
-    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
-    @JsonSerialize(using = LocalDateTimeSerializer.class)
-    @JsonFormat(pattern = DATE_FORMATTER)
+    @JsonFormat(pattern = DateTimeFormats.DISPLAY_DATE_TIME_WITH_FRACTION_PATTERN)
     private LocalDateTime startTime;
 
-    @JsonDeserialize(using = LocalDateTimeDeserializer.class)
-    @JsonSerialize(using = LocalDateTimeSerializer.class)
-    @JsonFormat(pattern = DATE_FORMATTER)
+    @JsonFormat(pattern = DateTimeFormats.DISPLAY_DATE_TIME_WITH_FRACTION_PATTERN)
     private LocalDateTime endTime;
 
-    @JsonFormat(pattern = TIME_FORMATTER)
+    @JsonFormat(pattern = DateTimeFormats.DISPLAY_TIME_PATTERN)
     private LocalTime duration;
 
     public boolean matches(TestInfo uiTest) {
