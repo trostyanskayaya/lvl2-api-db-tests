@@ -10,5 +10,4 @@ public class TestData {
     private String projectName;
     private String testsSortedBy;
     private String myTestName;
-    private String myProjectName;
 }
