@@ -15,12 +15,24 @@ import java.time.temporal.ChronoUnit;
 
 public abstract class TestBase {
     protected static final String SID = String.valueOf(System.currentTimeMillis());
-    protected static final LocalDateTime START_TIME = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
+    protected LocalDateTime startTime;
+    protected static final String ENV;
+    static {
+        String hostname;
+        try {
+            hostname = java.net.InetAddress.getLocalHost().getHostName();
+        } catch (java.net.UnknownHostException e) {
+            hostname = "unknown";
+        }
+        ENV = hostname;
+    }
+
     protected String testName;
     protected String methodName;
 
     @BeforeMethod(alwaysRun = true)
     public void setUp(Method method){
+        startTime = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
         testName = method.getDeclaringClass().getName();
         methodName = method.getName();
         ThreadContext.put("testName", method.getName());

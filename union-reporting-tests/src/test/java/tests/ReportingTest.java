@@ -13,20 +13,24 @@ import org.testng.asserts.SoftAssert;
 import pages.AddProjectPage;
 import pages.AllTestsPage;
 import pages.ProjectsPage;
+import pages.TestInfoPage;
 import utils.ApiResponse;
 import utils.JsonParser;
 import utils.readers.TestDataReader;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.List;
 
 public class ReportingTest extends TestBase {
     private static final String TOKEN_COOKIE = "token";
+    private static final String DATE_FORMATTER = "yyyy-MM-dd HH:mm:ss.S";
     SoftAssert softAssert;
 
     @Test
-    public void getToken() {
+    public void reportingEndToEndTest() {
         AqualityServices.getLogger().info("1. Get a token according to the option number via the API.");
         String token = ReportingApi.getToken(
                 TestDataReader.getTestData().getVariant()).getBody();
@@ -125,19 +129,20 @@ public class ReportingTest extends TestBase {
                 String.format("%s is not opened", newProjectTests.getName()));
 
         AqualityServices.getLogger().info("5.2. Add a test via API.");
-        String env;
-        try {
-            env = java.net.InetAddress.getLocalHost().getHostName();
-        } catch (java.net.UnknownHostException unknownHostException) {
-            env = "unknown";
-        }
-        ApiResponse<String> putResponse = ReportingApi.putTest(SID, projectName, testName, methodName, env, START_TIME);
+
+        ApiResponse<String> putResponse = ReportingApi.putTest(SID, projectName, testName, methodName, ENV, startTime);
         Assert.assertEquals(putResponse.getStatusCode(), HttpStatus.SC_OK,
                 String.format("Status code should be %d", HttpStatus.SC_OK));
         String testId = putResponse.getBody();
 
-        ApiResponse<String> logResponse = ReportingApi.putLog(testId,
-                AqualityServices.getLogger().toString(), false);
+        String logContent;
+        try {
+            logContent = java.nio.file.Files.readString(
+                    java.nio.file.Path.of("logs/" + methodName + ".log"));
+        } catch (IOException ioException) {
+            logContent = "Failed to read log file";
+        }
+        ApiResponse<String> logResponse = ReportingApi.putLog(testId, logContent, false);
         Assert.assertEquals(logResponse.getStatusCode(), HttpStatus.SC_OK,
                 String.format("Status code should be %d", HttpStatus.SC_OK));
 
@@ -154,7 +159,34 @@ public class ReportingTest extends TestBase {
         boolean found = newUiTests.stream().anyMatch(uiTest ->
                 uiTest.getName().equals(testName)
                 && uiTest.getMethod().equals(methodName)
-                && uiTest.getStartTime().equals(START_TIME));
+                && uiTest.getStartTime().equals(startTime));
         Assert.assertTrue(found, String.format("Test '%s' with method '%s' not found in UI", testName, methodName));
+
+        TestInfo displayedTest = newUiTests.stream()
+                .filter(uiTest -> uiTest.getName().equals(testName)
+                        && uiTest.getMethod().equals(methodName)
+                        && uiTest.getStartTime().equals(startTime))
+                .findFirst()
+                .orElseThrow();
+
+        AqualityServices.getLogger().info("6. Go to the test page.");
+        newProjectTests.clickTest(testId);
+        TestInfoPage testInfoPage = new TestInfoPage(testName);
+        Assert.assertTrue(testInfoPage.state().waitForDisplayed(),
+                String.format("%s is not opened", testInfoPage.getName()));
+
+        softAssert = new SoftAssert();
+        softAssert.assertEquals(testInfoPage.getProjectName(), projectName, "Project name should match");
+        softAssert.assertEquals(testInfoPage.getTestName(), testName, "Test name should match");
+        softAssert.assertEquals(testInfoPage.getMethodName(), methodName, "Method name should match");
+        softAssert.assertEquals(testInfoPage.getStatus(), displayedTest.getStatus(), "Status should match");
+        softAssert.assertTrue(testInfoPage.getStartTime().contains(
+                        startTime.format(DateTimeFormatter.ofPattern(DATE_FORMATTER))),
+                "Start time should match");
+        softAssert.assertEquals(testInfoPage.getEndTime(), displayedTest.getEndTime(), "End time should match");
+        softAssert.assertEquals(testInfoPage.getDuration(), displayedTest.getDuration(), "Duration should match");
+        softAssert.assertEquals(testInfoPage.getEnvironment(), ENV, "Environment should match");
+        softAssert.assertEquals(testInfoPage.getAttachmentBase64(), screenshotBase64, "Screenshot should match");
+        softAssert.assertAll();
     }
 }
