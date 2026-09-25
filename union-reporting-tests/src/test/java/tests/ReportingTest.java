@@ -15,10 +15,8 @@ import pages.AllTestsPage;
 import pages.ProjectsPage;
 import pages.TestInfoPage;
 import utils.ApiResponse;
-import utils.DateTimeFormats;
 import utils.JsonParser;
 import utils.readers.TestDataReader;
-
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Comparator;
@@ -176,14 +174,7 @@ public class ReportingTest extends TestBase {
 
         softAssert = new SoftAssert();
         softAssert.assertEquals(testInfoPage.getProjectName(), projectName, "Project name should match");
-        softAssert.assertEquals(testInfoPage.getTestName(), testName, "Test name should match");
-        softAssert.assertEquals(testInfoPage.getMethodName(), methodName, "Method name should match");
-        softAssert.assertEquals(testInfoPage.getStatus(), displayedTest.getStatus(), "Status should match");
-        softAssert.assertTrue(testInfoPage.getStartTime().contains(
-                        startTime.format(DateTimeFormats.DISPLAY_DATE_TIME)),
-                "Start time should match");
-        softAssert.assertEquals(testInfoPage.getEndTime(), displayedTest.getEndTime(), "End time should match");
-        softAssert.assertEquals(testInfoPage.getDuration(), displayedTest.getDuration(), "Duration should match");
+        softAssert.assertEquals(testInfoPage.getTestInfo(), displayedTest, "Test info should match");
         softAssert.assertEquals(testInfoPage.getEnvironment(), ENV, "Environment should match");
         softAssert.assertEquals(testInfoPage.getAttachmentBase64(), screenshotBase64, "Screenshot should match");
         softAssert.assertAll();

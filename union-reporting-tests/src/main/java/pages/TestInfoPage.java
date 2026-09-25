@@ -1,14 +1,10 @@
 package pages;
 
 import aquality.selenium.forms.Form;
+import dto.TestInfo;
 import org.openqa.selenium.By;
-import utils.DateTimeFormats;
 import utils.enums.Attributes;
 import utils.enums.TestInfoHeader;
-
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
 
 public class TestInfoPage extends Form {
     public TestInfoPage(String testName) {
@@ -24,22 +20,29 @@ public class TestInfoPage extends Form {
                 header.getValue()).getText();
     }
 
+    private String stripLabel(String text, String label) {
+        return text.replace(label + ":", "").trim();
+    }
+
     private String getTimeFieldValue(TestInfoHeader header) {
-        return getElementFactory().getLabel(
+        String text = getElementFactory().getLabel(
                 By.xpath(String.format(
                         "//p[contains(text(),'%s')]", header.getValue())),
                 header.getValue()).getText();
+        return stripLabel(text, header.getValue());
     }
 
     public String getStatus() {
         return getElementFactory().getLabel(
-                By.xpath(String.format("//*[text()='%s']/following-sibling::p//span", TestInfoHeader.STATUS.getValue())),
+                By.xpath(String.format("//*[text()='%s']/following-sibling::p//span",
+                        TestInfoHeader.STATUS.getValue())),
                 TestInfoHeader.STATUS.getValue()).getText();
     }
 
     public String getAttachmentBase64() {
         String src = getElementFactory().getLabel(
-                By.xpath(String.format("//table[.//th[text()='%s']]//img", TestInfoHeader.ATTACHMENT.getValue())),
+                By.xpath(String.format("//table[.//th[text()='%s']]//img",
+                        TestInfoHeader.ATTACHMENT.getValue())),
                 "Screenshot").getAttribute(Attributes.SRC.getValue());
         return src.replace("data:image/png;base64,", "");
     }
@@ -48,31 +51,18 @@ public class TestInfoPage extends Form {
         return getFieldValue(TestInfoHeader.PROJECT_NAME);
     }
 
-    public String getTestName() {
-        return getFieldValue(TestInfoHeader.TEST_NAME);
-    }
-
-    public String getMethodName() {
-        return getFieldValue(TestInfoHeader.TEST_METHOD_NAME);
-    }
-
-    public String getStartTime() {
-        return getTimeFieldValue(TestInfoHeader.START_TIME);
-    }
-
-    public LocalDateTime getEndTime() {
-        String text = getTimeFieldValue(TestInfoHeader.END_TIME);
-        String value = text.replace(TestInfoHeader.END_TIME.getValue() + ":", "").trim();
-        return value.isEmpty() ? null : LocalDateTime.parse(value, DateTimeFormats.DISPLAY_DATE_TIME);
-    }
-
-    public LocalTime getDuration() {
-        String text = getTimeFieldValue(TestInfoHeader.DURATION);
-        String value = text.replace(TestInfoHeader.DURATION.getValue() + ":", "").trim();
-        return value.isEmpty() ? null : LocalTime.parse(value, DateTimeFormats.DISPLAY_TIME);
-    }
-
     public String getEnvironment() {
         return getFieldValue(TestInfoHeader.ENVIRONMENT);
+    }
+
+    public TestInfo getTestInfo() {
+        return new TestInfo(
+                getFieldValue(TestInfoHeader.TEST_NAME),
+                getFieldValue(TestInfoHeader.TEST_METHOD_NAME),
+                getStatus(),
+                getTimeFieldValue(TestInfoHeader.START_TIME),
+                getTimeFieldValue(TestInfoHeader.END_TIME),
+                getTimeFieldValue(TestInfoHeader.DURATION)
+        );
     }
 }

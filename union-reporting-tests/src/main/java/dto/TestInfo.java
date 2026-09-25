@@ -1,10 +1,12 @@
 package dto;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import utils.DateTimeFormats;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
+@EqualsAndHashCode
 @Getter
 public class TestInfo {
     private String name;
