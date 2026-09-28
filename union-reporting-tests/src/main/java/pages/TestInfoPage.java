@@ -1,5 +1,6 @@
 package pages;
 
+import aquality.selenium.elements.interfaces.ILabel;
 import aquality.selenium.forms.Form;
 import dto.TestInfo;
 import org.openqa.selenium.By;
@@ -7,6 +8,8 @@ import utils.enums.Attributes;
 import utils.enums.TestInfoHeader;
 
 public class TestInfoPage extends Form {
+    private static final String IMAGE_PNG_BASE64_PREFIX = "data:image/png;base64,";
+
     public TestInfoPage(String testName) {
         super(By.xpath(
                 String.format("//p[@class='list-group-item-text' and text()='%s']", testName)),
@@ -39,12 +42,17 @@ public class TestInfoPage extends Form {
                 TestInfoHeader.STATUS.getValue()).getText();
     }
 
-    public String getAttachmentBase64() {
-        String src = getElementFactory().getLabel(
+    private ILabel getAttachmentImage() {
+        return getElementFactory().getLabel(
                 By.xpath(String.format("//table[.//th[text()='%s']]//img",
                         TestInfoHeader.ATTACHMENT.getValue())),
-                "Screenshot").getAttribute(Attributes.SRC.getValue());
-        return src.replace("data:image/png;base64,", "");
+                "Screenshot");
+    }
+
+    public String getAttachmentBase64() {
+        return getAttachmentImage()
+                .getAttribute(Attributes.SRC.getValue())
+                .replace(IMAGE_PNG_BASE64_PREFIX, "");
     }
 
     public String getProjectName() {
