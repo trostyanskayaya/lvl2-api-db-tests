@@ -26,7 +26,6 @@ public class AllTestsPage extends Form {
             .getLabel(By.xpath("//table[@class='table']//tr[td]"),
                     "First test row");
 
-
     public AllTestsPage(int projectId, String projectName) {
         super(By.xpath(String.format("//a[@href='allTests?projectId=%d']", projectId)),
                 String.format("All Tests Page (ID: %d, Name: %s)", projectId, projectName));
@@ -64,7 +63,6 @@ public class AllTestsPage extends Form {
         }
         List<WebElement> rows = AqualityServices.getBrowser().getDriver()
                 .findElements(By.xpath("//table[@class='table']//tr[td]"));
-        AqualityServices.getLogger().info("Rows found: " + rows.size());
 
         return rows.stream().map(row -> {
             List<WebElement> cells = row.findElements(By.xpath("./td"));

@@ -15,7 +15,7 @@ public class JsonParser {
         try {
             return OBJECT_MAPPER.readValue(json, typeReference);
         } catch (JsonProcessingException jsonProcessingException) {
-            throw new RuntimeException("Failed to parse JSON: " + json, jsonProcessingException);
+            throw new RuntimeException(String.format("Failed to parse JSON: %s", json), jsonProcessingException);
         }
     }
 }

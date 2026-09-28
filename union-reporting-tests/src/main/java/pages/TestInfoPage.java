@@ -21,7 +21,7 @@ public class TestInfoPage extends Form {
     }
 
     private String stripLabel(String text, String label) {
-        return text.replace(label + ":", "").trim();
+        return text.replace(String.format( "%s:", label), "").trim();
     }
 
     private String getTimeFieldValue(TestInfoHeader header) {

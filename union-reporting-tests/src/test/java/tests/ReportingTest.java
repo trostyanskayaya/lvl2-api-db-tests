@@ -15,10 +15,16 @@ import pages.AllTestsPage;
 import pages.ProjectsPage;
 import pages.TestInfoPage;
 import utils.ApiResponse;
+import utils.EnvironmentUtil;
 import utils.JsonParser;
+import utils.LogUtil;
+import utils.enums.AttachmentType;
 import utils.readers.TestDataReader;
-import java.io.IOException;
+
+import java.lang.reflect.Method;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.Base64;
 import java.util.Comparator;
 import java.util.List;
 
@@ -27,7 +33,14 @@ public class ReportingTest extends TestBase {
     SoftAssert softAssert;
 
     @Test
-    public void reportingEndToEndTest() {
+    public void reportingEndToEndTest(Method method) {
+        String sid = String.valueOf(System.currentTimeMillis());
+        String testName = method.getDeclaringClass().getName();
+        String methodName = method.getName();
+        LocalDateTime startTime = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
+        LocalDateTime expectedStartTime = startTime.withHour(startTime.getHour() % 12);
+        String env = EnvironmentUtil.getHostName();
+
         AqualityServices.getLogger().info("1. Get a token according to the option number via the API.");
         String token = ReportingApi.getToken(
                 TestDataReader.getTestData().getVariant()).getBody();
@@ -59,8 +72,8 @@ public class ReportingTest extends TestBase {
 
         List<TestInfoApi> apiTests = JsonParser.parseList(testsResponse.getBody(), new TypeReference<>() {});
         List<TestInfo> uiTests = allTestsPage.getTests();
-        AqualityServices.getLogger().info("UI tests count: " + uiTests.size());
-        AqualityServices.getLogger().info("API tests count: " + apiTests.size());
+        AqualityServices.getLogger().info(String.format("UI tests count: %s", uiTests.size()));
+        AqualityServices.getLogger().info(String.format("API tests count: %s", apiTests.size()));
 
         AqualityServices.getLogger().info(String.format("3.1. Check that tests are sorted by %s descending.", TestDataReader.getTestData().getTestsSortedBy()));
         List<LocalDateTime> startTimes = uiTests.stream().map(TestInfo::getStartTime).toList();
@@ -71,12 +84,15 @@ public class ReportingTest extends TestBase {
         uiTests.forEach(uiTest -> {
             boolean found = apiTests.stream().anyMatch(apiTest -> apiTest.matches(uiTest));
             if (!found) {
-                AqualityServices.getLogger().info("UI test not matched: name='" + uiTest.getName()
-                        + "' method='" + uiTest.getMethod()
-                        + "' status='" + uiTest.getStatus()
-                        + "' start='" + uiTest.getStartTime()
-                        + "' end='" + uiTest.getEndTime()
-                        + "' duration='" + uiTest.getDuration() + "'");
+                AqualityServices.getLogger().info(String.format(
+                        "UI test not matched: name='%s' method='%s' status='%s' start='%s' end='%s' duration='%s'",
+                        uiTest.getName(),
+                        uiTest.getMethod(),
+                        uiTest.getStatus(),
+                        uiTest.getStartTime(),
+                        uiTest.getEndTime(),
+                        uiTest.getDuration()
+                ));
             }
             Assert.assertTrue(found,
                     String.format("Test '%s' from UI not found in API response", uiTest.getName()));
@@ -96,7 +112,7 @@ public class ReportingTest extends TestBase {
         AddProjectPage addProjectPage = new AddProjectPage();
         Assert.assertTrue(addProjectPage.state().waitForDisplayed(),
                 String.format("%s is not opened", addProjectPage.getName()));
-        String projectName = TestDataReader.getTestData().getMyTestName() + "_" + System.currentTimeMillis();
+        String projectName = String.format("%s_%d",TestDataReader.getTestData().getMyTestName(), System.currentTimeMillis());
         addProjectPage.enterProjectName(projectName);
         addProjectPage.clickSaveProject();
         String assertSuccess = addProjectPage.getAssertSuccess();
@@ -127,26 +143,20 @@ public class ReportingTest extends TestBase {
 
         AqualityServices.getLogger().info("5.2. Add a test via API.");
 
-        ApiResponse<String> putResponse = ReportingApi.putTest(SID, projectName, testName, methodName, ENV, startTime);
+        ApiResponse<String> putResponse = ReportingApi.putTest(sid, projectName, testName, methodName, env, startTime);
         Assert.assertEquals(putResponse.getStatusCode(), HttpStatus.SC_OK,
                 String.format("Status code should be %d", HttpStatus.SC_OK));
         String testId = putResponse.getBody();
 
-        String logContent;
-        try {
-            logContent = java.nio.file.Files.readString(
-                    java.nio.file.Path.of("logs/" + methodName + ".log"));
-        } catch (IOException ioException) {
-            logContent = "Failed to read log file";
-        }
+        String logContent = LogUtil.readLogContent(methodName);
         ApiResponse<String> logResponse = ReportingApi.putLog(testId, logContent, false);
         Assert.assertEquals(logResponse.getStatusCode(), HttpStatus.SC_OK,
                 String.format("Status code should be %d", HttpStatus.SC_OK));
 
         byte[] screenshot = AqualityServices.getBrowser().getScreenshot();
-        String screenshotBase64 = java.util.Base64.getEncoder().encodeToString(screenshot);
+        String screenshotBase64 = Base64.getEncoder().encodeToString(screenshot);
         ApiResponse<String> attachResponse =
-                ReportingApi.putAttachment(testId, screenshotBase64, "image/png");
+                ReportingApi.putAttachment(testId, screenshotBase64, AttachmentType.IMAGE_PNG.getType());
         Assert.assertEquals(attachResponse.getStatusCode(), HttpStatus.SC_OK,
                 String.format("Status code should be %d", HttpStatus.SC_OK));
 
@@ -175,7 +185,7 @@ public class ReportingTest extends TestBase {
         softAssert = new SoftAssert();
         softAssert.assertEquals(testInfoPage.getProjectName(), projectName, "Project name should match");
         softAssert.assertEquals(testInfoPage.getTestInfo(), displayedTest, "Test info should match");
-        softAssert.assertEquals(testInfoPage.getEnvironment(), ENV, "Environment should match");
+        softAssert.assertEquals(testInfoPage.getEnvironment(), env, "Environment should match");
         softAssert.assertEquals(testInfoPage.getAttachmentBase64(), screenshotBase64, "Screenshot should match");
         softAssert.assertAll();
     }
