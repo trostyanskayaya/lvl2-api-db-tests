@@ -131,7 +131,7 @@ public class ReportingTest extends TestBase {
 
         AqualityServices.getLogger().info("4.5. Refresh the page");
         AqualityServices.getBrowser().refresh();
-        Assert.assertTrue(projectsPage.getProjectLink(projectName).state().waitForDisplayed(),
+        Assert.assertTrue(projectsPage.isProjectDisplayed(projectName),
                 String.format("Project '%s' should be displayed in the list after refresh", projectName));
 
         AqualityServices.getLogger().info("5.1. Go to the page of the created project.");

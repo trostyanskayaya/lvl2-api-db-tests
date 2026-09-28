@@ -22,9 +22,13 @@ public class ProjectsPage extends Form {
         return StringUtil.extractNumber(footer.getText());
     }
 
-    public ILink getProjectLink(String projectName) {
+    private ILink getProjectLink(String projectName) {
         return getElementFactory().getLink(
                 By.xpath(String.format("//a[text()='%s']", projectName)), projectName);
+    }
+
+    public boolean isProjectDisplayed(String projectName) {
+        return getProjectLink(projectName).state().waitForDisplayed();
     }
 
     public int getProjectId(String projectName) {
