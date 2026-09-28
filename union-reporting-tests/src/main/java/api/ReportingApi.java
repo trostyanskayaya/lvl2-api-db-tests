@@ -1,10 +1,13 @@
 package api;
 
+import io.restassured.RestAssured;
+import io.restassured.builder.RequestSpecBuilder;
 import utils.ApiResponse;
 import utils.ApiUtil;
 import utils.DateTimeFormats;
 import utils.enums.ReportingApiParams;
 import utils.enums.ReportingEndpoints;
+import utils.readers.ConfigReader;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -61,4 +64,11 @@ public class ReportingApi {
         return new ApiResponse<>(ApiUtil.postBodyWithParams(
                 ReportingEndpoints.PUT_ATTACHMENT.getPath(), queryParams, body), String.class);
     }
+
+    public static void init() {
+        RestAssured.requestSpecification = new RequestSpecBuilder()
+                .setBaseUri(ConfigReader.getApiBaseUrl())
+                .build();
+    }
+
 }
