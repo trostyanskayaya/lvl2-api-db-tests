@@ -17,10 +17,11 @@
 Проект состоит из одного Maven-модуля: **union-reporting-tests**.
 - `main/java/api` - ReportingApi
 - `main/java/dto` - Credentials, TestData, TestInfo, TestInfoApi
+- `main/java/elements` - RowMapper, TableElement
 - `main/java/pages` - AddProjectPage, AllTestsPage, ProjectsPage, TestInfoPage
-- `main/java/utils/enums` - Attributes, ReportingApiParams, ReportingEndpoints, TableHeader, TestInfoHeader
+- `main/java/utils/enums` - Attributes, ReportingApiParams, ReportingEndpoints, TableHeader, TestInfoHeader, AttachmentType
 - `main/java/utils/readers` - ConfigReader, CredentialsReader, TestDataReader
-- `main/java/utils` - ApiResponse, ApiUtil, DateTimeFormats, JsonParser, StringUtil
+- `main/java/utils` - ApiResponse, ApiUtil, DateTimeFormats, JsonParser, StringUtil, EnvironmentUtil, LogUtil, UrlUtil
 - `test/java/base` - TestBase
 - `test/java/tests` - ReportingTest
 - `test/resources` - credentials.example.json, settings.json, testdata.json, log4j2-test.xml
